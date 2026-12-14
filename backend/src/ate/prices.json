@@ -1,0 +1,10 @@
+{
+  "note": "Placeholder prices for demo and tests. Replace with your own contract prices.",
+  "models": {
+    "claude-sonnet-5-5": {"input": 3.0, "output": 15.0},
+    "claude-haiku-5-5": {"input": 0.8, "output": 4.0},
+    "gpt-5.1-mini": {"input": 0.4, "output": 1.6},
+    "qwen3-8b": {"input": 0.0, "output": 0.0},
+    "llama-4-scout": {"input": 0.0, "output": 0.0}
+  }
+}
