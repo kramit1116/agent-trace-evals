@@ -1,0 +1,16 @@
+{
+ "date": "2026-12-14 13:30 UTC",
+ "commit": "e01e5c0",
+ "machine": "x86_64, 4 cpus, Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+ "command": "uv run python ../bench/kill_test.py --kills 20 --out ../results/kill-2026-12-14.json",
+ "kills": 20,
+ "workers": 8,
+ "batches_started": 1368,
+ "span_per_batch": 50,
+ "acknowledged_spans": 68400,
+ "stored_distinct_spans": 68400,
+ "stored_rows_including_duplicates": 68400,
+ "acknowledged_spans_lost": 0,
+ "lost_examples": [],
+ "stored_but_never_acknowledged": 0
+}
