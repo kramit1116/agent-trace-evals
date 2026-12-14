@@ -38,12 +38,17 @@ in `backend/` (76 pass). `cd e2e && npm test` for the browser tests (needs both 
 6. Verify semconv version DONE (1.45.0, tests/test_semconv.py).
 7. Interview notes (30 questions) in control repo `interview-notes/agent-trace-evals.md`.
 
+## Status at end of build stage
+
+CI passed on `claude/ci` (all four jobs, compose and the gate Action included). SDK `upload_run` and
+`bench/upload_dogfood.py` done. Open for later stages: judge set and human labels (owner), a real-trace fixture.
+
 ## Known problems
 
 - Judge agreement with humans is pending (needs the owner's labels).
 - Attribute and text search in ClickHouse is a scan: 2.5 s p50 at 10M spans (design section 5).
 - Storage comparison ran on Postgres 16, single run each, synthetic data.
 - Bootstrap gate is anticonservative for very few items; below 30 items the gate says inconclusive.
-- The kill test, storage test and e2e tests use ClickHouse in a local container; none of this has run in CI yet.
+- CI ran once (green) on claude/ci; push there again only at stage ends.
 - TypeScript SDK pins `@opentelemetry/api` 1.10.0 through an npm override because `sdk-trace-base` 2.12 declares
   a peer range below it; it works in the contract test.

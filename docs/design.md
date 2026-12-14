@@ -345,3 +345,10 @@ Each milestone ends with its check passing from a fresh clone.
 - OTLP/JSON ids: the first ingest read them as base64 (protobuf's JSON mapping); the official JS exporter sends
   hex, as the OTLP spec says. Found by the TypeScript SDK contract test; fixed in `decode.py`.
 - Postgres 16, not 17, in the measurement (what the session has).
+- CI ran for the first time on 2026-12-14 (`claude/ci`) and passed at once: backend, SDKs, browser tests and the
+  compose job, which builds the images, starts the stack, sends a span and runs the release gate through the
+  Action against recorded invoice-audit-agent runs (identical run passes, the rules reader fails).
+- The semconv pin was 1.37.0 and unchecked; the installed package now has schema 1.45.0 and a test checks every
+  mapped attribute name against it (`backend/tests/test_semconv.py`).
+- Not done: a judge set with human labels. It needs model answers (no key in the build) and a person to label, so
+  judge agreement stays pending in the README.
