@@ -236,3 +236,29 @@ async def test_pipeline_raises_queue_full():
     row = SpanRow("p", "t", "s", "", "n", 0, 1, 2, 0, "", "", {}, {}, [])
     with pytest.raises(QueueFull):
         await p.submit([row, row, row])
+
+
+def test_database_keys_are_cached_revocable_and_survive_a_database_outage():
+    from fastapi.testclient import TestClient
+
+    live = {key_hash("db-key-0123456789"): "p9"}
+    state = {"down": False, "calls": 0}
+
+    def loader():
+        state["calls"] += 1
+        if state["down"]:
+            raise ConnectionError("database down")
+        return dict(live)
+
+    sink = MemorySink()
+    with TestClient(create_app(sink, key_loader=loader, key_ttl_s=0.2)) as c:
+        ok = lambda: post(c, make_request(1), key="db-key-0123456789").status_code
+        assert ok() == 200 and ok() == 200
+        assert state["calls"] == 1  # the second request used the cache
+        state["down"] = True
+        time.sleep(0.25)
+        assert ok() == 200  # reload failed; the last known keys still work
+        state["down"] = False
+        live.clear()  # key revoked
+        time.sleep(0.25)
+        assert ok() == 401

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import time
+from collections.abc import Callable
 from contextlib import asynccontextmanager
 from typing import Any
 
@@ -31,11 +32,31 @@ def create_app(
     sink: Sink | None = None,
     keys: dict[str, str] | None = None,
     rules: RedactionRules | None = None,
+    key_loader: Callable[[], dict[str, str]] | None = None,
+    key_ttl_s: float = 10.0,
     **pipeline_args: Any,
 ) -> FastAPI:
     """`keys` maps the SHA-256 of an ingest key to its project id."""
     pipeline = Pipeline(sink or MemorySink(), **pipeline_args)
-    key_map = keys or {}
+    static_keys = keys or {}
+    cache: dict[str, Any] = {"at": -1e9, "keys": {}}
+
+    def lookup(h: str) -> str | None:
+        """Static keys first, then the database's keys, cached for `key_ttl_s` seconds (so a revoked key
+        stops working within that time). If the database is down, the last known keys stay valid."""
+        if h in static_keys:
+            return static_keys[h]
+        if key_loader is None:
+            return None
+        if time.monotonic() - cache["at"] > key_ttl_s:
+            try:
+                cache["keys"] = key_loader()
+            except Exception:  # noqa: BLE001  keep serving with the last known keys
+                log.warning("key_reload_failed")
+            cache["at"] = time.monotonic()
+        found: str | None = cache["keys"].get(h)
+        return found
+
     redaction = rules or RedactionRules()
 
     @asynccontextmanager
@@ -68,7 +89,7 @@ def create_app(
         started = time.monotonic()
         auth = request.headers.get("authorization", "")
         token = auth[7:] if auth.lower().startswith("bearer ") else ""
-        project = key_map.get(key_hash(token)) if token else None
+        project = lookup(key_hash(token)) if token else None
         if project is None:
             return reply(401, {"error": "invalid key"})
         try:
