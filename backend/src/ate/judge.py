@@ -103,10 +103,11 @@ class AnthropicProvider:
             f"{self.base_url}/v1/messages",
             headers={"x-api-key": self.api_key, "anthropic-version": "2023-06-01"},
             timeout=120,
-            json={"model": self.model, "max_tokens": 200, "temperature": 0,
+            json={"model": self.model, "max_tokens": 200,
                   "messages": [{"role": "user", "content": prompt}]},
         )  # fmt: skip
-        r.raise_for_status()
+        if r.status_code >= 400:  # the body names the problem; it never holds our key
+            raise RuntimeError(f"Anthropic API answered {r.status_code}: {r.text[:300]}")
         body = r.json()
         self.calls += 1
         self.input_tokens += int(body["usage"]["input_tokens"])

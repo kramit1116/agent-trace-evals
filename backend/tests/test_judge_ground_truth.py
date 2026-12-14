@@ -30,8 +30,7 @@ def test_anthropic_provider_stops_at_the_spend_limit(monkeypatch):
     calls = []
 
     class R:
-        def raise_for_status(self):
-            pass
+        status_code = 200
 
         def json(self):
             return {"usage": {"input_tokens": 1_000_000, "output_tokens": 0},
@@ -52,8 +51,7 @@ def test_the_key_is_not_written_to_a_recording(tmp_path, monkeypatch):
     import httpx
 
     class R:
-        def raise_for_status(self):
-            pass
+        status_code = 200
 
         def json(self):
             return {"usage": {"input_tokens": 1, "output_tokens": 1},
