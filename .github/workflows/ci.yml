@@ -88,5 +88,26 @@ jobs:
         run: docker compose up -d --build --wait --wait-timeout 180
       - name: Send one OTLP span and check it is stored
         run: bash bench/smoke.sh
+      - name: Upload the recorded invoice-audit dataset and three runs
+        id: runs
+        run: python3 bench/upload_dogfood.py http://localhost:8080 demo-api-key-change-me
+      - name: Gate an identical run (must pass)
+        uses: ./action
+        with:
+          server: http://localhost:8080
+          api-key: demo-api-key-change-me
+          baseline: ${{ steps.runs.outputs.baseline }}
+          candidate: ${{ steps.runs.outputs.same }}
+      - name: Gate the worse reader (must fail)
+        id: worse
+        continue-on-error: true
+        uses: ./action
+        with:
+          server: http://localhost:8080
+          api-key: demo-api-key-change-me
+          baseline: ${{ steps.runs.outputs.baseline }}
+          candidate: ${{ steps.runs.outputs.worse }}
+      - name: The gate caught the worse reader
+        run: test "${{ steps.worse.outcome }}" = "failure"
       - if: failure()
         run: docker compose logs
