@@ -52,6 +52,14 @@ class Store:
                 (key_hash(key), project_id, kind, label),
             )
 
+    def add_key_hash(self, project_id: str, hashed: str, kind: str, label: str = "") -> None:
+        with self._conn() as c:
+            c.execute(
+                "INSERT INTO api_keys (key_hash, project_id, kind, label) VALUES (%s, %s, %s, %s)"
+                " ON CONFLICT DO NOTHING",
+                (hashed, project_id, kind, label),
+            )
+
     def revoke_key(self, key: str) -> None:
         with self._conn() as c:
             c.execute(
