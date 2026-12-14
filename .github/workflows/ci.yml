@@ -17,9 +17,15 @@ jobs:
         options: >-
           --health-cmd "clickhouse-client --password dev-only-password -q 'select 1'"
           --health-interval 3s --health-retries 20
+      postgres:
+        image: postgres:17
+        env: {POSTGRES_PASSWORD: ate, POSTGRES_USER: ate, POSTGRES_DB: ate_test}
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U ate" --health-interval 3s --health-retries 20
     env:
       CLICKHOUSE_URL: http://localhost:8123
       CLICKHOUSE_PASSWORD: dev-only-password
+      POSTGRES_DSN: postgresql://ate:ate@localhost/ate_test
     defaults:
       run:
         working-directory: backend
@@ -30,7 +36,49 @@ jobs:
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run mypy src
+      - run: npm ci && npm run build
+        working-directory: sdk/typescript
       - run: uv run pytest -q
+  sdks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with: {node-version: 22}
+      - run: uv sync --locked && uv run ruff check . && uv run mypy src && uv run pytest -q
+        working-directory: sdk/python
+      - run: npm ci && npm run lint && npm test
+        working-directory: sdk/typescript
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      clickhouse:
+        image: clickhouse/clickhouse-server:26.11
+        env: {CLICKHOUSE_PASSWORD: dev-only-password}
+        ports: ["8123:8123"]
+        options: >-
+          --health-cmd "clickhouse-client --password dev-only-password -q 'select 1'"
+          --health-interval 3s --health-retries 20
+      postgres:
+        image: postgres:17
+        env: {POSTGRES_PASSWORD: ate, POSTGRES_USER: ate, POSTGRES_DB: postgres}
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U ate" --health-interval 3s --health-retries 20
+    env:
+      CLICKHOUSE_PASSWORD: dev-only-password
+      POSTGRES_DSN: postgresql://ate:ate@localhost/ate_e2e
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with: {node-version: 22}
+      - run: uv sync --locked
+        working-directory: backend
+      - run: npm ci && npx playwright install --with-deps chromium && npm test
+        working-directory: e2e
   compose:
     runs-on: ubuntu-latest
     timeout-minutes: 10
