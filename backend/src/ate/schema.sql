@@ -86,3 +86,16 @@ CREATE TABLE IF NOT EXISTS labels (
   created_at timestamptz NOT NULL DEFAULT now(),
   PRIMARY KEY (project_id, judge, judge_version, item_key, source)
 );
+
+-- Items shown on the labelling screen. The judge's verdict is kept here and is never sent to the labeller.
+CREATE TABLE IF NOT EXISTS label_tasks (
+  project_id text NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+  judge text NOT NULL,
+  judge_version text NOT NULL,
+  item_key text NOT NULL,
+  payload jsonb NOT NULL,                     -- rubric, input, reference, output
+  judge_pass boolean NOT NULL,
+  source text NOT NULL DEFAULT 'human' CHECK (source IN ('human', 'ground_truth')),
+  ground_truth boolean,                       -- set only when the data carry a known answer
+  PRIMARY KEY (project_id, judge, judge_version, item_key)
+);

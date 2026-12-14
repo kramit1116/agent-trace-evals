@@ -206,6 +206,83 @@ class Store:
                 (project, judge, judge_version, source),
             ).fetchall()
 
+    def add_label_tasks(
+        self, project: str, judge: str, judge_version: str, tasks: list[dict[str, Any]]
+    ) -> int:
+        """Each task: {item_key, payload, judge_pass, ground_truth?}. Existing tasks are left alone."""
+        with self._conn() as c, c.cursor() as w:
+            w.executemany(
+                "INSERT INTO label_tasks (project_id, judge, judge_version, item_key, payload, judge_pass, ground_truth)"
+                " VALUES (%s,%s,%s,%s,%s,%s,%s) ON CONFLICT DO NOTHING",
+                [
+                    (
+                        project,
+                        judge,
+                        judge_version,
+                        t["item_key"],
+                        Jsonb(t["payload"]),
+                        t["judge_pass"],
+                        t.get("ground_truth"),
+                    )
+                    for t in tasks
+                ],
+            )
+            return w.rowcount
+
+    def next_label_task(
+        self, project: str, judge: str, judge_version: str
+    ) -> dict[str, Any] | None:
+        """The next item a person has not labelled. The judge's verdict is NOT returned."""
+        with self._conn() as c:
+            row = c.execute(
+                "SELECT t.item_key, t.payload FROM label_tasks t WHERE t.project_id=%s AND t.judge=%s AND t.judge_version=%s"
+                " AND NOT EXISTS (SELECT 1 FROM labels l WHERE l.project_id=t.project_id AND l.judge=t.judge"
+                "   AND l.judge_version=t.judge_version AND l.item_key=t.item_key AND l.source='human')"
+                " ORDER BY md5(t.item_key) LIMIT 1",  # fixed pseudo-random order, so the list is not sorted by judge verdict
+                (project, judge, judge_version),
+            ).fetchone()
+            counts = c.execute(
+                "SELECT count(*) AS total, count(*) FILTER (WHERE EXISTS (SELECT 1 FROM labels l WHERE l.project_id=t.project_id"
+                " AND l.judge=t.judge AND l.judge_version=t.judge_version AND l.item_key=t.item_key AND l.source='human')) AS done"
+                " FROM label_tasks t WHERE t.project_id=%s AND t.judge=%s AND t.judge_version=%s",
+                (project, judge, judge_version),
+            ).fetchone()
+        if row is None:
+            return None
+        return {**row, **(counts or {})}
+
+    def answer_label(
+        self,
+        project: str,
+        judge: str,
+        judge_version: str,
+        item_key: str,
+        human_pass: bool,
+        labeler: str,
+    ) -> bool:
+        with self._conn() as c:
+            t = c.execute(
+                "SELECT judge_pass FROM label_tasks WHERE project_id=%s AND judge=%s AND judge_version=%s AND item_key=%s",
+                (project, judge, judge_version, item_key),
+            ).fetchone()
+        if t is None:
+            return False
+        self.add_label(
+            project, judge, judge_version, item_key, human_pass, t["judge_pass"], "human", labeler
+        )
+        return True
+
+    def ground_truth_labels(self, project: str, judge: str, judge_version: str) -> None:
+        """Turn tasks that carry a known answer into labels of source `ground_truth` (kept apart from people's)."""
+        with self._conn() as c:
+            c.execute(
+                "INSERT INTO labels (project_id, judge, judge_version, item_key, human_pass, judge_pass, source)"
+                " SELECT project_id, judge, judge_version, item_key, ground_truth, judge_pass, 'ground_truth'"
+                " FROM label_tasks WHERE project_id=%s AND judge=%s AND judge_version=%s AND ground_truth IS NOT NULL"
+                " ON CONFLICT DO NOTHING",
+                (project, judge, judge_version),
+            )
+
 
 def dumps(x: Any) -> str:
     return json.dumps(x, default=str)
