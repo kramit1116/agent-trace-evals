@@ -9,8 +9,9 @@ from __future__ import annotations
 
 from typing import Any
 
-# Pinned: checked against the semantic-conventions repository at build time (see docs/design.md 4.1).
-SEMCONV_VERSION = "1.37.0"
+# Checked 2026-12-14: every name below exists in opentelemetry-semantic-conventions 0.67b1 (schema 1.45.0), see
+# tests/test_semconv.py. The GenAI conventions are still in Development status.
+SEMCONV_VERSION = "1.45.0"
 
 # column -> attribute names, newest first
 GENAI_COLUMNS: dict[str, tuple[str, ...]] = {

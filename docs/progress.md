@@ -35,7 +35,7 @@ in `backend/` (76 pass). `cd e2e && npm test` for the browser tests (needs both 
 4. DONE (`results/load-2026-12-14.json`, README written). Was: M9 ingest load test (spans/s, p95 ack latency over HTTP) and query latency on the API; `results/load-*`, `query-*`.
 5. M10: retention job (drop ClickHouse partitions older than project retention_days, test), redaction docs, README
    with diagram and results table pointing at `results/`, design section 14, push `claude/ci` once and fix CI.
-6. Verify semconv version (`semconv.py`, 1.37.0 unchecked).
+6. Verify semconv version DONE (1.45.0, tests/test_semconv.py).
 7. Interview notes (30 questions) in control repo `interview-notes/agent-trace-evals.md`.
 
 ## Known problems
