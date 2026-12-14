@@ -4,18 +4,41 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
+from typing import Any
 
 from . import gate
+
+
+def load_run(ref: str, server: str | None, key: str | None) -> dict[str, Any]:
+    """A run is a JSON file, or (with --server) the number of a run stored on the server."""
+    if server:
+        import httpx
+
+        r = httpx.get(
+            f"{server.rstrip('/')}/api/runs/{ref}",
+            headers={"authorization": f"Bearer {key}"},
+            timeout=60,
+        )
+        r.raise_for_status()
+        run: dict[str, Any] = r.json()
+        return run
+    loaded: dict[str, Any] = json.loads(Path(ref).read_text())
+    return loaded
 
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="ate")
     sub = ap.add_subparsers(dest="cmd", required=True)
     g = sub.add_parser("gate", help="compare a candidate run with a baseline run (JSON files)")
-    g.add_argument("baseline")
+    g.add_argument("baseline", help="run file, or run number with --server")
     g.add_argument("candidate")
+    g.add_argument(
+        "--server", default=os.environ.get("ATE_SERVER"), help="API base URL (env ATE_SERVER)"
+    )
+    g.add_argument("--key", default=os.environ.get("ATE_API_KEY"), help="API key (env ATE_API_KEY)")
     g.add_argument(
         "--metric", action="append", help="repeat for several metrics; default all in common"
     )
@@ -29,8 +52,11 @@ def main(argv: list[str] | None = None) -> int:
     g.add_argument("--summary", help="append a Markdown table to this file (GITHUB_STEP_SUMMARY)")
     a = ap.parse_args(argv)
     try:
+        if a.server and not a.key:
+            print("gate refused: --server needs --key or ATE_API_KEY", file=sys.stderr)
+            return 2
         report = gate.compare(
-            json.loads(Path(a.baseline).read_text()), json.loads(Path(a.candidate).read_text()),
+            load_run(a.baseline, a.server, a.key), load_run(a.candidate, a.server, a.key),
             metrics=a.metric, margin=a.margin, alpha=a.alpha, min_items=a.min_items, strict=a.strict,
         )  # fmt: skip
     except gate.GateRefused as e:

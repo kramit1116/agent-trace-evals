@@ -110,3 +110,29 @@ def test_cli_exit_codes_and_report(tmp_path, capsys):
     assert "| field_f1 | fail |" in summ.read_text()
     assert cli.main(["gate", str(tmp_path / "b.json"), str(tmp_path / "b.json")]) == 0
     assert cli.main(["gate", str(tmp_path / "b.json"), str(tmp_path / "d.json")]) == 2
+
+
+def test_cli_reads_runs_from_a_server(monkeypatch, capsys):
+    base = run({"m": [1.0] * 60})
+    bad = run({"m": [0.0] * 20 + [1.0] * 40})
+    store = {"1": base, "2": bad}
+    seen = []
+
+    def fake_get(url, headers, timeout):
+        seen.append((url, headers["authorization"]))
+
+        class R:
+            def raise_for_status(self):
+                pass
+
+            def json(self):
+                return store[url.rsplit("/", 1)[1]]
+
+        return R()
+
+    import httpx
+
+    monkeypatch.setattr(httpx, "get", fake_get)
+    assert cli.main(["gate", "1", "2", "--server", "http://x/", "--key", "k"]) == 1
+    assert seen[0] == ("http://x/api/runs/1", "Bearer k")
+    assert cli.main(["gate", "1", "2", "--server", "http://x"]) == 2  # no key
