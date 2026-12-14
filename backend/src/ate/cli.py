@@ -9,14 +9,14 @@ import sys
 from pathlib import Path
 from typing import Any
 
+import httpx
+
 from . import gate
 
 
 def load_run(ref: str, server: str | None, key: str | None) -> dict[str, Any]:
     """A run is a JSON file, or (with --server) the number of a run stored on the server."""
     if server:
-        import httpx
-
         r = httpx.get(
             f"{server.rstrip('/')}/api/runs/{ref}",
             headers={"authorization": f"Bearer {key}"},
@@ -61,6 +61,11 @@ def main(argv: list[str] | None = None) -> int:
         )  # fmt: skip
     except gate.GateRefused as e:
         print(f"gate refused: {e}", file=sys.stderr)
+        return 2
+    except (OSError, ValueError, KeyError, TypeError, httpx.HTTPError) as e:
+        # Not a verdict: an unreadable file, an unreachable or refusing server, a malformed run.
+        # Exit 2 so that "the candidate is worse" (1) is never confused with "could not check".
+        print(f"gate could not run: {type(e).__name__}: {e}", file=sys.stderr)
         return 2
     print(gate.render(report))
     if a.json_out:

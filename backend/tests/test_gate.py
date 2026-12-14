@@ -136,3 +136,19 @@ def test_cli_reads_runs_from_a_server(monkeypatch, capsys):
     assert cli.main(["gate", "1", "2", "--server", "http://x/", "--key", "k"]) == 1
     assert seen[0] == ("http://x/api/runs/1", "Bearer k")
     assert cli.main(["gate", "1", "2", "--server", "http://x"]) == 2  # no key
+
+
+def test_cli_exits_2_when_it_cannot_check(tmp_path, capsys):
+    from ate import cli
+
+    good = tmp_path / "ok.json"
+    good.write_text('{"versions": {}}')
+    bad_shape = tmp_path / "bad.json"
+    bad_shape.write_text('{"no": "versions"}')
+    not_json = tmp_path / "x.json"
+    not_json.write_text("{{")
+    assert cli.main(["gate", str(tmp_path / "nope.json"), str(tmp_path / "nope2.json")]) == 2
+    assert cli.main(["gate", str(bad_shape), str(bad_shape)]) == 2
+    assert cli.main(["gate", str(not_json), str(not_json)]) == 2
+    assert cli.main(["gate", "1", "2", "--server", "http://127.0.0.1:9", "--key", "x"]) == 2
+    assert "gate could not run" in capsys.readouterr().err
