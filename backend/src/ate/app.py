@@ -99,7 +99,12 @@ def create_app(
         if declared > 8 * 1024 * 1024:
             return reply(413, {"error": "body too large"})
         try:
-            raw = inflate(await request.body(), request.headers.get("content-encoding"))
+            body_bytes = bytearray()
+            async for chunk in request.stream():  # stop reading as soon as the limit is passed
+                body_bytes += chunk
+                if len(body_bytes) > 8 * 1024 * 1024:
+                    raise TooLarge("body too large")
+            raw = inflate(bytes(body_bytes), request.headers.get("content-encoding"))
             req = parse_request(raw, request.headers.get("content-type", ""))
         except TooLarge:
             return reply(413, {"error": "body too large"})
