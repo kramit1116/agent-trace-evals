@@ -56,3 +56,11 @@ CI passed on `claude/ci` (all four jobs, compose and the gate Action included). 
 ## Fix stage (2026-12-14)
 
 Review findings 1-7 and 9 fixed with tests (nested and word-matched redaction, CLI exit 2 on errors, random dedup tokens, streamed body limit, judge errors raise). Finding 8 (no judge agreement) is left for the measure stage: run a judge on a ground-truth set through `jobs/` (anthropic kind, within the 3 USD cap) and save the agreement under `results/`; the human labels need the owner (see STATE.md).
+
+## Measure stage (2026-12-14)
+
+- Judge vs ground truth through the control repo's `anthropic` job (second try; the first failed with a 400 from a
+  `temperature` field): `results/judge-ground-truth.json`, recording in `results/judge-recording.json`.
+  160 items, 160 agree. API spend: 0.0066 USD (25,282 in / 8,223 out tokens at 0.10 / 0.50 USD per MTok). Total for this
+  project so far: 0.0066 USD of the 3 USD cap.
+- `redact.py`: finding 11 fixed (`password`, `secret`, `authorization`, `cookie`, `api_key` match as substrings, `token` as a word ending).

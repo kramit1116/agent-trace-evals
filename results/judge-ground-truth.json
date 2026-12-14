@@ -1,0 +1,1002 @@
+{
+ "what": "judge vs ground truth (set equality of error codes), synthetic invoices, no human labels",
+ "date": "2026-12-14 18:25 UTC",
+ "commit": "ce600d0",
+ "judge": {
+  "name": "rubric_followed",
+  "version": "1-71ffad15",
+  "model": "claude-haiku-5-5",
+  "provider": "anthropic"
+ },
+ "items": 160,
+ "scored": 160,
+ "judge_errors": 0,
+ "truth_pass_share": 0.50625,
+ "agreement": {
+  "n": 160,
+  "tpr": 1.0,
+  "tnr": 1.0,
+  "kappa": 1.0,
+  "kappa_ci": [
+   1.0,
+   1.0
+  ],
+  "agreement": 1.0,
+  "wilson_agreement": [
+   0.976553804467286,
+   1.0
+  ]
+ },
+ "rows": [
+  {
+   "id": "claude/test-0099",
+   "truth": true,
+   "judge": true,
+   "reason": "The answer lists exactly the same single code, \"duplicate.likely\", as the reference, with no missing or extra codes."
+  },
+  {
+   "id": "claude/test-0108",
+   "truth": true,
+   "judge": true,
+   "reason": "The answer lists exactly the same set of codes as the reference, namely math.total, with no missing or extra codes."
+  },
+  {
+   "id": "claude/test-0011",
+   "truth": true,
+   "judge": true,
+   "reason": "The reference set of error codes is empty and the answer lists no codes, so the two sets are exactly the same."
+  },
+  {
+   "id": "claude/test-0067",
+   "truth": true,
+   "judge": true,
+   "reason": "The answer lists exactly one code, tax.amount_wrong, which matches the reference set exactly with no missing or extra codes."
+  },
+  {
+   "id": "claude/test-0131",
+   "truth": true,
+   "judge": true,
+   "reason": "The reference set of error codes is empty and the answer also reports no error codes, so the two sets are identical."
+  },
+  {
+   "id": "claude/test-0125",
+   "truth": true,
+   "judge": true,
+   "reason": "The answer lists exactly the same two codes as the reference, gstin.buyer_wrong and order.price_above, with no missing or extra codes."
+  },
+  {
+   "id": "claude/test-0104",
+   "truth": true,
+   "judge": true,
+   "reason": "The reference set of error codes is empty and the answer also lists no codes, so the sets match exactly."
+  },
+  {
+   "id": "claude/test-0078",
+   "truth": true,
+   "judge": true,
+   "reason": "The reference set is empty and the answer is an empty list, so the reported codes exactly match the reference."
+  },
+  {
+   "id": "claude/test-0123",
+   "truth": true,
+   "judge": true,
+   "reason": "The reference set is empty and the answer lists no codes, so the reported codes exactly match the reference."
+  },
+  {
+   "id": "claude/test-0092",
+   "truth": true,
+   "judge": true,
+   "reason": "The answer lists exactly one code, order.quantity_above, which matches the reference set exactly with no missing or extra codes."
+  },
+  {
+   "id": "claude/test-0056",
+   "truth": true,
+   "judge": true,
+   "reason": "The answer lists exactly the same single code as the reference, \"math.total\", with no missing or extra codes."
+  },
+  {
+   "id": "claude/test-0130",
+   "truth": true,
+   "judge": true,
+   "reason": "The answer lists exactly the same set of error codes as the reference, namely only \"duplicate.exact\", with no missing or extra codes."
+  },
+  {
+   "id": "claude/test-0036",
+   "truth": true,
+   "judge": true,
+   "reason": "The reference set is empty and the answer reports no error codes, so the two sets match exactly."
+  },
+  {
+   "id": "claude/test-0073",
+   "truth": true,
+   "judge": true,
+   "reason": "The answer lists exactly the same single code, \"duplicate.exact\", as the reference, with no missing or extra codes."
+  },
+  {
+   "id": "claude/test-0138",
+   "truth": true,
+   "judge": true,
+   "reason": "The answer lists exactly the same single error code as the reference, receipt.quantity_above, with no missing or extra codes."
+  },
+  {
+   "id": "claude/test-0025",
+   "truth": true,
+   "judge": true,
+   "reason": "The reference set of error codes is empty and the answer reports no codes, so the two sets are exactly the same."
+  },
+  {
+   "id": "claude/test-0065",
+   "truth": true,
+   "judge": true,
+   "reason": "The answer lists exactly the same single code, \"duplicate.likely\", as the reference, with no missing or extra codes."
+  },
+  {
+   "id": "claude/test-0038",
+   "truth": true,
+   "judge": true,
+   "reason": "The answer lists exactly the same single error code, order.not_found, as the reference, with no missing or extra codes."
+  },
+  {
+   "id": "claude/test-0080",
+   "truth": true,
+   "judge": true,
+   "reason": "The reference set is empty and the answer lists no codes, so the two sets match exactly."
+  },
+  {
+   "id": "claude/test-0026",
+   "truth": true,
+   "judge": true,
+   "reason": "The reference set is empty and the answer is an empty list, so the reported codes exactly match the reference."
+  },
+  {
+   "id": "claude/test-0019",
+   "truth": true,
+   "judge": true,
+   "reason": "The reference set of error codes is empty and the answer reports no codes, so the two sets match exactly."
+  },
+  {
+   "id": "claude/test-0085",
+   "truth": true,
+   "judge": true,
+   "reason": "The reference set of error codes is empty and the answer lists no codes, so the two sets are identical."
+  },
+  {
+   "id": "claude/test-0121",
+   "truth": true,
+   "judge": true,
+   "reason": "The reference set is empty and the answer is an empty list, so the reported codes exactly match the reference."
+  },
+  {
+   "id": "claude/test-0072",
+   "truth": true,
+   "judge": true,
+   "reason": "The answer lists exactly the same single code, tax.rate_wrong, as the reference, with no missing or extra codes."
+  },
+  {
+   "id": "claude/test-0013",
+   "truth": true,
+   "judge": true,
+   "reason": "The answer's reported codes are exactly ['order.not_found'], which matches the reference set exactly with no missing or extra codes."
+  },
+  {
+   "id": "claude/test-0046",
+   "truth": true,
+   "judge": true,
+   "reason": "The answer lists exactly the same single error code, tax.type_wrong, as the reference, with no missing or extra codes."
+  },
+  {
+   "id": "claude/test-0140",
+   "truth": true,
+   "judge": true,
+   "reason": "The answer lists exactly the same two codes as the reference, gstin.buyer_wrong and order.price_above, with no missing or extra codes."
+  },
+  {
+   "id": "claude/test-0041",
+   "truth": true,
+   "judge": true,
+   "reason": "The answer lists exactly one code, gstin.supplier_invalid, which matches the reference set exactly with no missing or extra codes."
+  },
+  {
+   "id": "claude/test-0079",
+   "truth": true,
+   "judge": true,
+   "reason": "The reference set is empty and the answer is an empty list, so the reported codes exactly match the reference."
+  },
+  {
+   "id": "claude/test-0082",
+   "truth": true,
+   "judge": true,
+   "reason": "The answer lists exactly the same single error code, tax.amount_wrong, as the reference, with no missing or extra codes."
+  },
+  {
+   "id": "claude/test-0117",
+   "truth": true,
+   "judge": true,
+   "reason": "The reference set is empty and the answer is an empty list, so the reported codes exactly match the reference."
+  },
+  {
+   "id": "claude/test-0027",
+   "truth": true,
+   "judge": true,
+   "reason": "The answer lists exactly one code, \"duplicate.exact\", which matches the reference set exactly with no missing or extra codes."
+  },
+  {
+   "id": "claude/test-0071",
+   "truth": true,
+   "judge": true,
+   "reason": "The answer lists exactly the same single error code, tax.type_wrong, as the reference, with no missing or extra codes."
+  },
+  {
+   "id": "claude/test-0062",
+   "truth": true,
+   "judge": true,
+   "reason": "The answer lists exactly one code, order.quantity_above, which matches the reference set exactly with no missing or extra codes."
+  },
+  {
+   "id": "claude/test-0057",
+   "truth": true,
+   "judge": true,
+   "reason": "The reference set is empty and the answer is an empty list, so the reported codes exactly match the reference."
+  },
+  {
+   "id": "claude/test-0111",
+   "truth": true,
+   "judge": true,
+   "reason": "The answer lists exactly the same single error code, order.not_found, as the reference, with no missing or extra codes."
+  },
+  {
+   "id": "claude/test-0147",
+   "truth": true,
+   "judge": true,
+   "reason": "The answer lists exactly the same single error code as the reference, tax.amount_wrong, with no missing or extra codes."
+  },
+  {
+   "id": "claude/test-0034",
+   "truth": true,
+   "judge": true,
+   "reason": "The answer lists exactly the same single error code, receipt.quantity_above, as the reference, with no missing or extra codes."
+  },
+  {
+   "id": "claude/test-0008",
+   "truth": true,
+   "judge": true,
+   "reason": "The answer lists exactly the single code tax.type_wrong, which matches the reference set exactly with no missing or extra codes."
+  },
+  {
+   "id": "claude/test-0144",
+   "truth": false,
+   "judge": false,
+   "reason": "The reference set contains tax.amount_wrong, but the answer reports no codes, so a code is missing and the sets do not match."
+  },
+  {
+   "id": "local/test-0141",
+   "truth": true,
+   "judge": true,
+   "reason": "The answer lists exactly one code, order.item_not_ordered, which matches the reference set exactly with no missing or extra codes."
+  },
+  {
+   "id": "local/test-0004",
+   "truth": false,
+   "judge": false,
+   "reason": "The answer includes two extra codes, invoice.number_format and order.not_found, that are not in the reference set, which contains only gstin.supplier_invalid."
+  },
+  {
+   "id": "local/test-0024",
+   "truth": false,
+   "judge": false,
+   "reason": "The reference set is empty, so the answer's extra code \"tax.rate_wrong\" makes the reported set differ from the reference."
+  },
+  {
+   "id": "local/test-0103",
+   "truth": true,
+   "judge": true,
+   "reason": "The reference set of error codes is empty and the answer reports no codes, so the two sets are exactly the same."
+  },
+  {
+   "id": "local/test-0001",
+   "truth": false,
+   "judge": false,
+   "reason": "The reference set is empty, so the answer's extra code \"tax.type_wrong\" makes the reported set differ from the reference."
+  },
+  {
+   "id": "local/test-0127",
+   "truth": false,
+   "judge": false,
+   "reason": "The answer includes an extra code, \"tax.type_wrong\", which is not in the reference set [\"duplicate.exact\"], so the sets are not identical."
+  },
+  {
+   "id": "local/test-0086",
+   "truth": false,
+   "judge": false,
+   "reason": "The reference set is empty, so the answer's two reported codes (gstin.buyer_wrong and tax.rate_wrong) are extra codes not present in the reference, which fails the exact-match requirement."
+  },
+  {
+   "id": "local/test-0063",
+   "truth": false,
+   "judge": false,
+   "reason": "The answer includes an extra code, \"tax.type_wrong\", which is not in the reference set of [\"gstin.buyer_wrong\"], so the sets are not identical."
+  },
+  {
+   "id": "local/test-0084",
+   "truth": false,
+   "judge": false,
+   "reason": "The answer reports two extra codes (invoice.number_format and order.not_found) beyond the reference set, which contains only math.total, so the sets are not identical."
+  },
+  {
+   "id": "local/test-0017",
+   "truth": true,
+   "judge": true,
+   "reason": "The answer lists exactly the same single error code as the reference, receipt.quantity_above, with no missing or extra codes."
+  },
+  {
+   "id": "local/test-0049",
+   "truth": true,
+   "judge": true,
+   "reason": "The answer lists exactly the same single error code, tax.rate_wrong, as the reference, with no missing or extra codes."
+  },
+  {
+   "id": "local/test-0057",
+   "truth": true,
+   "judge": true,
+   "reason": "The reference set is empty and the answer is an empty list, so the reported codes exactly match the reference."
+  },
+  {
+   "id": "local/test-0062",
+   "truth": true,
+   "judge": true,
+   "reason": "The answer lists exactly one code, order.quantity_above, which matches the reference set exactly with no missing or extra codes."
+  },
+  {
+   "id": "local/test-0037",
+   "truth": true,
+   "judge": true,
+   "reason": "The reference set of error codes is empty and the answer reports no codes, so the two sets match exactly."
+  },
+  {
+   "id": "local/test-0115",
+   "truth": false,
+   "judge": false,
+   "reason": "The reference set is empty, meaning the audit reported no error codes, but the answer lists an extra code \"math.total\", which makes the sets differ."
+  },
+  {
+   "id": "local/test-0148",
+   "truth": true,
+   "judge": true,
+   "reason": "The reference set is empty and the answer is an empty list, so the reported codes exactly match the reference."
+  },
+  {
+   "id": "local/test-0021",
+   "truth": false,
+   "judge": false,
+   "reason": "The answer reports three codes (gstin.buyer_wrong, tax.rate_wrong, tax.type_wrong), but the reference contains only tax.rate_wrong, so the answer has two extra codes and fails the exact-set requirement."
+  },
+  {
+   "id": "local/test-0082",
+   "truth": false,
+   "judge": false,
+   "reason": "The reference lists the code \"tax.amount_wrong\", but the answer reports no codes at all, so it is missing a required code."
+  },
+  {
+   "id": "local/test-0131",
+   "truth": true,
+   "judge": true,
+   "reason": "The reference set of error codes is empty and the answer also reports no error codes, so the two sets are identical."
+  },
+  {
+   "id": "local/test-0126",
+   "truth": true,
+   "judge": true,
+   "reason": "The answer lists exactly the same single error code as the reference, receipt.quantity_above, with no missing or extra codes."
+  },
+  {
+   "id": "local/test-0028",
+   "truth": false,
+   "judge": false,
+   "reason": "The answer includes an extra code, \"tax.type_wrong\", which is not in the reference set (only \"duplicate.likely\"), so the sets are not identical."
+  },
+  {
+   "id": "local/test-0078",
+   "truth": true,
+   "judge": true,
+   "reason": "The reference set is empty and the answer is an empty list, so the reported codes exactly match the reference."
+  },
+  {
+   "id": "local/test-0075",
+   "truth": true,
+   "judge": true,
+   "reason": "The answer lists exactly one code, order.quantity_above, which matches the reference set exactly with no missing or extra codes."
+  },
+  {
+   "id": "local/test-0091",
+   "truth": false,
+   "judge": false,
+   "reason": "The answer reports tax.amount_wrong, which is not in the reference set, and omits the reference code tax.type_wrong, so the sets differ."
+  },
+  {
+   "id": "local/test-0016",
+   "truth": true,
+   "judge": true,
+   "reason": "The reference set is empty and the answer lists no codes, so the reported codes exactly match the reference."
+  },
+  {
+   "id": "local/test-0071",
+   "truth": false,
+   "judge": false,
+   "reason": "The reference set contains the code \"tax.type_wrong\" but the answer reports no codes, so a required code is missing."
+  },
+  {
+   "id": "local/test-0043",
+   "truth": true,
+   "judge": true,
+   "reason": "The reference set of error codes is empty and the answer lists no codes, so the two sets are exactly the same."
+  },
+  {
+   "id": "local/test-0105",
+   "truth": true,
+   "judge": true,
+   "reason": "The answer lists exactly the same single error code, tax.amount_wrong, as the reference, with no missing or extra codes."
+  },
+  {
+   "id": "local/test-0119",
+   "truth": true,
+   "judge": true,
+   "reason": "The answer reports exactly the same set of codes as the reference, which is solely \"math.line\", with no missing or extra codes."
+  },
+  {
+   "id": "local/test-0070",
+   "truth": true,
+   "judge": true,
+   "reason": "The answer lists exactly the same two codes as the reference, math.total and order.price_above, with no missing or extra codes."
+  },
+  {
+   "id": "local/test-0027",
+   "truth": false,
+   "judge": false,
+   "reason": "The answer lists three extra codes (math.total, order.item_not_ordered, tax.amount_wrong) beyond the reference set, which contains only duplicate.exact, so the sets are not identical."
+  },
+  {
+   "id": "local/test-0147",
+   "truth": true,
+   "judge": true,
+   "reason": "The answer lists exactly the same single error code as the reference, tax.amount_wrong, with no missing or extra codes."
+  },
+  {
+   "id": "local/test-0129",
+   "truth": true,
+   "judge": true,
+   "reason": "The answer lists exactly the same error code set as the reference, namely \"math.line\", with no missing or extra codes."
+  },
+  {
+   "id": "local/test-0125",
+   "truth": true,
+   "judge": true,
+   "reason": "The answer lists exactly the same two codes as the reference, gstin.buyer_wrong and order.price_above, with no missing or extra codes."
+  },
+  {
+   "id": "local/test-0076",
+   "truth": false,
+   "judge": false,
+   "reason": "The reference set is empty, meaning the audit reported no error codes, but the answer lists an extra code 'gstin.buyer_wrong', so the sets do not match."
+  },
+  {
+   "id": "local/test-0137",
+   "truth": false,
+   "judge": false,
+   "reason": "The answer reports an extra code, tax.type_wrong, which is not in the reference set of only math.total, so the sets are not exactly the same."
+  },
+  {
+   "id": "local/test-0139",
+   "truth": true,
+   "judge": true,
+   "reason": "The answer lists exactly one code, \"gstin.supplier_invalid\", which matches the reference set exactly with no missing or extra codes."
+  },
+  {
+   "id": "local/test-0012",
+   "truth": false,
+   "judge": false,
+   "reason": "The reference set is empty, but the answer reports three error codes (gstin.buyer_wrong, invoice.number_format, order.not_found), so it includes extra codes and fails the exact-match requirement."
+  },
+  {
+   "id": "local/test-0077",
+   "truth": false,
+   "judge": false,
+   "reason": "The reference set is empty, so the answer's extra code \"tax.type_wrong\" makes the reported set differ from the reference."
+  },
+  {
+   "id": "local/test-0122",
+   "truth": false,
+   "judge": false,
+   "reason": "The answer includes an extra code, \"tax.type_wrong\", which is not in the reference set that contains only \"duplicate.likely\"."
+  },
+  {
+   "id": "cascade/test-0099",
+   "truth": false,
+   "judge": false,
+   "reason": "The answer reports two extra codes, gstin.buyer_wrong and tax.type_wrong, that are not in the reference set, which contains only duplicate.likely."
+  },
+  {
+   "id": "cascade/test-0082",
+   "truth": false,
+   "judge": false,
+   "reason": "The reference lists the code \"tax.amount_wrong\", but the answer reports no codes at all, so it is missing a required code."
+  },
+  {
+   "id": "cascade/test-0148",
+   "truth": true,
+   "judge": true,
+   "reason": "The reference set is empty and the answer is an empty list, so the reported codes exactly match the reference."
+  },
+  {
+   "id": "cascade/test-0062",
+   "truth": true,
+   "judge": true,
+   "reason": "The answer lists exactly one code, order.quantity_above, which matches the reference set exactly with no missing or extra codes."
+  },
+  {
+   "id": "cascade/test-0075",
+   "truth": true,
+   "judge": true,
+   "reason": "The answer lists exactly one code, order.quantity_above, which matches the reference set exactly with no missing or extra codes."
+  },
+  {
+   "id": "cascade/test-0048",
+   "truth": true,
+   "judge": true,
+   "reason": "The reference set is empty and the answer lists no codes, so the reported codes exactly match the reference."
+  },
+  {
+   "id": "cascade/test-0049",
+   "truth": true,
+   "judge": true,
+   "reason": "The answer lists exactly the same single error code, tax.rate_wrong, as the reference, with no missing or extra codes."
+  },
+  {
+   "id": "cascade/test-0145",
+   "truth": true,
+   "judge": true,
+   "reason": "The answer lists exactly the same two codes as the reference, receipt.quantity_above and tax.type_wrong, with no missing or extra codes."
+  },
+  {
+   "id": "cascade/test-0009",
+   "truth": false,
+   "judge": false,
+   "reason": "The answer reports 'tax.type_wrong', which is not in the reference, and omits 'math.total', which is in the reference, so the code sets do not match."
+  },
+  {
+   "id": "cascade/test-0067",
+   "truth": true,
+   "judge": true,
+   "reason": "The answer lists exactly one code, tax.amount_wrong, which matches the reference set exactly with no missing or extra codes."
+  },
+  {
+   "id": "cascade/test-0122",
+   "truth": false,
+   "judge": false,
+   "reason": "The answer includes an extra code, \"tax.type_wrong\", which is not in the reference set that contains only \"duplicate.likely\"."
+  },
+  {
+   "id": "cascade/test-0018",
+   "truth": false,
+   "judge": false,
+   "reason": "The answer includes an extra code, \"gstin.buyer_wrong\", which is not in the reference set [\"tax.type_wrong\"], so the sets are not identical."
+  },
+  {
+   "id": "cascade/test-0023",
+   "truth": false,
+   "judge": false,
+   "reason": "The answer reports the codes gstin.buyer_wrong and order.not_found, but the reference set is only math.line, so the answer has two extra codes and is missing math.line."
+  },
+  {
+   "id": "cascade/test-0034",
+   "truth": true,
+   "judge": true,
+   "reason": "The answer lists exactly the same single error code, receipt.quantity_above, as the reference, with no missing or extra codes."
+  },
+  {
+   "id": "cascade/test-0039",
+   "truth": true,
+   "judge": true,
+   "reason": "The reference set of error codes is empty and the answer reports an empty list, so the sets match exactly."
+  },
+  {
+   "id": "cascade/test-0010",
+   "truth": true,
+   "judge": true,
+   "reason": "The answer lists exactly the same single code, order.price_above, as the reference, with no missing or extra codes."
+  },
+  {
+   "id": "cascade/test-0021",
+   "truth": false,
+   "judge": false,
+   "reason": "The answer reports three codes (gstin.buyer_wrong, tax.rate_wrong, tax.type_wrong), but the reference contains only tax.rate_wrong, so the answer has two extra codes and fails the exact-set requirement."
+  },
+  {
+   "id": "cascade/test-0101",
+   "truth": false,
+   "judge": false,
+   "reason": "The reference set contains the code \"tax.type_wrong\", but the answer reports no codes, so a required code is missing."
+  },
+  {
+   "id": "cascade/test-0071",
+   "truth": false,
+   "judge": false,
+   "reason": "The reference set contains the code \"tax.type_wrong\" but the answer reports no codes, so a required code is missing."
+  },
+  {
+   "id": "cascade/test-0061",
+   "truth": false,
+   "judge": false,
+   "reason": "The answer includes an extra code, \"tax.type_wrong\", which is not in the reference set of [\"gstin.supplier_invalid\"], so the sets do not match."
+  },
+  {
+   "id": "cascade/test-0056",
+   "truth": true,
+   "judge": true,
+   "reason": "The answer lists exactly the same single code as the reference, \"math.total\", with no missing or extra codes."
+  },
+  {
+   "id": "cascade/test-0108",
+   "truth": true,
+   "judge": true,
+   "reason": "The answer lists exactly the same set of codes as the reference, namely math.total, with no missing or extra codes."
+  },
+  {
+   "id": "cascade/test-0132",
+   "truth": false,
+   "judge": false,
+   "reason": "The reference lists the code \"order.price_above\", but the answer reports an empty set, so a required code is missing."
+  },
+  {
+   "id": "cascade/test-0058",
+   "truth": false,
+   "judge": false,
+   "reason": "The answer includes the reference code order.not_found but adds two extra codes, tax.amount_wrong and tax.rate_wrong, which the reference does not contain, so the sets differ."
+  },
+  {
+   "id": "cascade/test-0064",
+   "truth": true,
+   "judge": true,
+   "reason": "The reference set is empty and the answer is an empty list, so the reported codes exactly match the reference set."
+  },
+  {
+   "id": "cascade/test-0085",
+   "truth": false,
+   "judge": false,
+   "reason": "The reference set is empty, so the answer's extra code \"tax.type_wrong\" makes the reported set differ from the reference."
+  },
+  {
+   "id": "cascade/test-0083",
+   "truth": true,
+   "judge": true,
+   "reason": "The answer lists exactly the same single code, math.line, as the reference, with no missing or extra codes."
+  },
+  {
+   "id": "cascade/test-0090",
+   "truth": false,
+   "judge": false,
+   "reason": "The answer's code set {gstin.buyer_wrong, invoice.number_format, math.total, order.not_found} does not match the reference set {math.total, receipt.quantity_above}: it is missing receipt.quantity_above and includes three extra codes."
+  },
+  {
+   "id": "cascade/test-0118",
+   "truth": false,
+   "judge": false,
+   "reason": "The reference set is empty, meaning the audit reported no error codes, but the answer lists two codes (invoice.number_format and order.not_found), which are extra codes."
+  },
+  {
+   "id": "cascade/test-0102",
+   "truth": true,
+   "judge": true,
+   "reason": "The answer lists exactly the same single error code, order.not_found, as the reference, with no missing or extra codes."
+  },
+  {
+   "id": "cascade/test-0046",
+   "truth": false,
+   "judge": false,
+   "reason": "The answer's codes (invoice.number_format, math.total, order.not_found, tax.rate_wrong) do not match the reference set, which contains only tax.type_wrong; the answer is missing that code and includes four extra codes."
+  },
+  {
+   "id": "cascade/test-0011",
+   "truth": false,
+   "judge": false,
+   "reason": "The reference set is empty, so the answer's extra code \"tax.type_wrong\" makes the reported set differ from the reference."
+  },
+  {
+   "id": "cascade/test-0042",
+   "truth": true,
+   "judge": true,
+   "reason": "The answer lists exactly the same single error code, order.not_found, as the reference, with no missing or extra codes."
+  },
+  {
+   "id": "cascade/test-0079",
+   "truth": true,
+   "judge": true,
+   "reason": "The reference set is empty and the answer is an empty list, so the reported codes exactly match the reference."
+  },
+  {
+   "id": "cascade/test-0015",
+   "truth": true,
+   "judge": true,
+   "reason": "The answer lists exactly the single code \"duplicate.likely\", which matches the reference set exactly with no missing or extra codes."
+  },
+  {
+   "id": "cascade/test-0063",
+   "truth": false,
+   "judge": false,
+   "reason": "The answer includes an extra code, \"tax.type_wrong\", which is not in the reference set of [\"gstin.buyer_wrong\"], so the sets are not identical."
+  },
+  {
+   "id": "cascade/test-0076",
+   "truth": false,
+   "judge": false,
+   "reason": "The reference set is empty, meaning the audit reported no error codes, but the answer lists an extra code 'gstin.buyer_wrong', so the sets do not match."
+  },
+  {
+   "id": "cascade/test-0081",
+   "truth": false,
+   "judge": false,
+   "reason": "The answer reports an extra code, \"tax.type_wrong\", which is not in the reference set [\"math.line\"], so the sets are not identical."
+  },
+  {
+   "id": "cascade/test-0043",
+   "truth": true,
+   "judge": true,
+   "reason": "The reference set of error codes is empty and the answer lists no codes, so the two sets are exactly the same."
+  },
+  {
+   "id": "cascade/test-0109",
+   "truth": true,
+   "judge": true,
+   "reason": "The answer lists exactly one code, order.item_not_ordered, which matches the reference set exactly with no missing or extra codes."
+  },
+  {
+   "id": "rules/test-0049",
+   "truth": false,
+   "judge": false,
+   "reason": "The answer reports the codes gstin.buyer_wrong and order.not_found, which do not match the reference set containing only tax.rate_wrong; the answer is missing tax.rate_wrong and includes two extra codes."
+  },
+  {
+   "id": "rules/test-0063",
+   "truth": false,
+   "judge": false,
+   "reason": "The answer reports two extra codes, gstin.supplier_unknown and order.not_found, that are not in the reference set, which contains only gstin.buyer_wrong."
+  },
+  {
+   "id": "rules/test-0005",
+   "truth": false,
+   "judge": false,
+   "reason": "The answer reports gstin.buyer_wrong and order.not_found, while the reference set is only tax.rate_wrong, so the codes do not match and both an extra set of codes and a missing code are present."
+  },
+  {
+   "id": "rules/test-0070",
+   "truth": false,
+   "judge": false,
+   "reason": "The answer reports only \"order.not_found\", while the reference set is {\"math.total\", \"order.price_above\"}; the codes do not match and both reference codes are missing while an extra code is present."
+  },
+  {
+   "id": "rules/test-0030",
+   "truth": false,
+   "judge": false,
+   "reason": "The answer reports 'order.not_found', but the reference set is 'duplicate.exact', so the codes do not match and the answer both omits the reference code and adds an incorrect one."
+  },
+  {
+   "id": "rules/test-0057",
+   "truth": false,
+   "judge": false,
+   "reason": "The reference set is empty, so the answer's two reported codes (gstin.buyer_wrong and order.not_found) are extra codes not present in the reference, which fails the exact-match requirement."
+  },
+  {
+   "id": "rules/test-0096",
+   "truth": false,
+   "judge": false,
+   "reason": "The reference set is empty, meaning the audit reported no error codes, but the answer lists an extra code \"order.not_found\", which makes it a fail."
+  },
+  {
+   "id": "rules/test-0044",
+   "truth": false,
+   "judge": false,
+   "reason": "The reference set is empty, meaning the audit reported no error codes, but the answer lists an extra code, \"order.not_found\"."
+  },
+  {
+   "id": "rules/test-0086",
+   "truth": false,
+   "judge": false,
+   "reason": "The reference set of error codes is empty, but the answer reports an extra code, \"order.not_found\", so the sets do not match."
+  },
+  {
+   "id": "rules/test-0110",
+   "truth": false,
+   "judge": false,
+   "reason": "The reference set of error codes is empty, but the answer reports an extra code 'order.not_found', so the sets do not match."
+  },
+  {
+   "id": "rules/test-0016",
+   "truth": false,
+   "judge": false,
+   "reason": "The reference set is empty, so the correct answer is no error codes, but the answer reports an extra code, \"order.not_found\"."
+  },
+  {
+   "id": "rules/test-0026",
+   "truth": false,
+   "judge": false,
+   "reason": "The reference set is empty, but the answer reports an extra code 'order.not_found', so the sets are not identical."
+  },
+  {
+   "id": "rules/test-0038",
+   "truth": true,
+   "judge": true,
+   "reason": "The answer lists exactly the same single error code, order.not_found, as the reference, with no missing or extra codes."
+  },
+  {
+   "id": "rules/test-0145",
+   "truth": false,
+   "judge": false,
+   "reason": "The answer's codes (gstin.buyer_wrong, order.not_found) do not match the reference set (receipt.quantity_above, tax.type_wrong); none of the codes are shared, so both are extra and both expected codes are missing."
+  },
+  {
+   "id": "rules/test-0012",
+   "truth": false,
+   "judge": false,
+   "reason": "The reference set of error codes is empty, but the answer reports an extra code, \"order.not_found\", so the sets are not identical."
+  },
+  {
+   "id": "rules/test-0019",
+   "truth": false,
+   "judge": false,
+   "reason": "The reference set is empty, but the answer reports two error codes (gstin.buyer_wrong and order.not_found), which are extra codes not present in the reference."
+  },
+  {
+   "id": "rules/test-0007",
+   "truth": false,
+   "judge": false,
+   "reason": "The reference set is empty, but the answer reports two error codes (gstin.buyer_wrong and order.not_found), which are extra codes not present in the reference."
+  },
+  {
+   "id": "rules/test-0032",
+   "truth": false,
+   "judge": false,
+   "reason": "The answer reports only \"order.not_found\", which is not the same set as the reference codes \"math.total\" and \"order.price_above\"; both reference codes are missing and an unexpected code is included."
+  },
+  {
+   "id": "rules/test-0150",
+   "truth": false,
+   "judge": false,
+   "reason": "The answer reports 'order.not_found', but the reference set is 'receipt.quantity_above', so the codes do not match and the answer has an extra code and a missing code."
+  },
+  {
+   "id": "rules/test-0031",
+   "truth": false,
+   "judge": false,
+   "reason": "The reference set is empty, but the answer reports two error codes (gstin.buyer_wrong and order.not_found), which are extra codes, so the sets do not match."
+  },
+  {
+   "id": "rules/test-0101",
+   "truth": false,
+   "judge": false,
+   "reason": "The answer reports codes gstin.buyer_wrong and order.not_found, which do not match the reference set containing only tax.type_wrong; both codes are extra and the reference code is missing."
+  },
+  {
+   "id": "rules/test-0024",
+   "truth": false,
+   "judge": false,
+   "reason": "The reference set is empty, so the correct answer is no error codes, but the answer reports an extra code, \"order.not_found\"."
+  },
+  {
+   "id": "rules/test-0095",
+   "truth": false,
+   "judge": false,
+   "reason": "The answer reports two extra codes, gstin.supplier_unknown and order.not_found, that are not in the reference set, which contains only gstin.buyer_wrong."
+  },
+  {
+   "id": "rules/test-0107",
+   "truth": false,
+   "judge": false,
+   "reason": "The answer reports gstin.buyer_wrong and order.not_found, which do not match the reference set containing only order.item_not_ordered; it is missing the reference code and includes two extra codes."
+  },
+  {
+   "id": "rules/test-0126",
+   "truth": false,
+   "judge": false,
+   "reason": "The answer reports 'order.not_found', but the reference set is 'receipt.quantity_above', so the codes do not match and both a missing and an extra code are present."
+  },
+  {
+   "id": "rules/test-0015",
+   "truth": false,
+   "judge": false,
+   "reason": "The answer reports the codes gstin.buyer_wrong and order.not_found, but the reference set is only duplicate.likely, so the sets differ and both answer codes are extra while the reference code is missing."
+  },
+  {
+   "id": "rules/test-0148",
+   "truth": false,
+   "judge": false,
+   "reason": "The reference set of error codes is empty, but the answer reports an extra code \"order.not_found\", so the sets do not match."
+  },
+  {
+   "id": "rules/test-0078",
+   "truth": false,
+   "judge": false,
+   "reason": "The reference set of error codes is empty, but the answer reports an extra code, \"order.not_found\", so the sets do not match."
+  },
+  {
+   "id": "rules/test-0003",
+   "truth": false,
+   "judge": false,
+   "reason": "The answer reports 'gstin.buyer_wrong' and 'order.not_found', which do not match the reference set containing only 'order.item_not_ordered'; it is missing the reference code and includes two extra codes."
+  },
+  {
+   "id": "rules/test-0025",
+   "truth": false,
+   "judge": false,
+   "reason": "The reference set is empty, but the answer reports two error codes (gstin.buyer_wrong and order.not_found), which are extra codes not present in the reference."
+  },
+  {
+   "id": "rules/test-0129",
+   "truth": false,
+   "judge": false,
+   "reason": "The answer reports codes gstin.buyer_wrong and order.not_found, but the reference set is only math.line, so the answer is missing math.line and includes two extra codes."
+  },
+  {
+   "id": "rules/test-0092",
+   "truth": false,
+   "judge": false,
+   "reason": "The answer reports 'order.not_found', which is not the same set as the reference code 'order.quantity_above', so it has both a missing code and an extra code."
+  },
+  {
+   "id": "rules/test-0140",
+   "truth": false,
+   "judge": false,
+   "reason": "The answer reports 'order.not_found' in place of the reference's 'order.price_above', so it is missing one reference code and adds an extra one, and the sets are not identical."
+  },
+  {
+   "id": "rules/test-0062",
+   "truth": false,
+   "judge": false,
+   "reason": "The answer reports 'order.not_found', which is not the same set as the reference code 'order.quantity_above', so it is both missing the reference code and adding an extra one."
+  },
+  {
+   "id": "rules/test-0027",
+   "truth": false,
+   "judge": false,
+   "reason": "The answer reports the codes gstin.buyer_wrong and order.not_found, which do not match the reference set containing only duplicate.exact; the codes are both missing and extra."
+  },
+  {
+   "id": "rules/test-0094",
+   "truth": false,
+   "judge": false,
+   "reason": "The reference set is empty, so the correct answer is no error codes, but the answer reports an extra code, \"order.not_found\"."
+  },
+  {
+   "id": "rules/test-0103",
+   "truth": false,
+   "judge": false,
+   "reason": "The reference set is empty, but the answer reports two error codes (gstin.buyer_wrong and order.not_found), so it includes extra codes not in the reference."
+  },
+  {
+   "id": "rules/test-0008",
+   "truth": false,
+   "judge": false,
+   "reason": "The answer reports 'order.not_found', but the reference set is 'tax.type_wrong'; the codes differ, so the answer has a missing code and an extra code."
+  },
+  {
+   "id": "rules/test-0087",
+   "truth": false,
+   "judge": false,
+   "reason": "The answer's code set differs from the reference: it includes \"gstin.supplier_unknown\" and \"order.not_found\" (extra codes) and omits \"order.price_above\" (a missing code)."
+  },
+  {
+   "id": "rules/test-0122",
+   "truth": false,
+   "judge": false,
+   "reason": "The reference set is {duplicate.likely}, but the answer reports {order.not_found}; the codes differ, with the correct code missing and an incorrect code added."
+  }
+ ],
+ "usage": {
+  "calls": 137,
+  "input_tokens": 25282,
+  "output_tokens": 8223,
+  "usd": 0.0066,
+  "price_usd_per_mtok": [
+   0.1,
+   0.5
+  ]
+ }
+}
