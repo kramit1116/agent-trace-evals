@@ -1,0 +1,30 @@
+name: agent-trace-evals release gate
+description: Compare a candidate run with a baseline and fail the job only when the drop is statistically supported.
+inputs:
+  server: {description: Base URL of the agent-trace-evals API, required: true}
+  api-key: {description: API key (pass it from a secret), required: true}
+  baseline: {description: Baseline run number, required: true}
+  candidate: {description: Candidate run number, required: true}
+  margin: {description: Allowed drop in the mean score, default: "0.02"}
+  alpha: {description: Significance level, default: "0.05"}
+  strict: {description: Fail on an inconclusive result, default: "false"}
+  version: {description: Version of the CLI package to install, default: ""}
+runs:
+  using: composite
+  steps:
+    - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+    - name: Run the gate
+      shell: bash
+      env:
+        ATE_SERVER: ${{ inputs.server }}
+        ATE_API_KEY: ${{ inputs.api-key }}
+        BASE: ${{ inputs.baseline }}
+        CAND: ${{ inputs.candidate }}
+        MARGIN: ${{ inputs.margin }}
+        ALPHA: ${{ inputs.alpha }}
+        STRICT: ${{ inputs.strict }}
+        SRC: ${{ github.action_path }}/../backend
+      run: |
+        extra=""
+        [ "$STRICT" = "true" ] && extra="--strict"
+        uv run --project "$SRC" ate gate "$BASE" "$CAND" --margin "$MARGIN" --alpha "$ALPHA" $extra --summary "$GITHUB_STEP_SUMMARY"
