@@ -177,8 +177,12 @@ class Budget:
 
 Factory = Callable[..., Evaluator]
 REGISTRY: dict[str, Factory] = {
-    "exact_match": ExactMatch, "json_valid": JsonValid, "field_f1": FieldF1, "regex": Regex,
-    "tool_sequence": ToolSequence, "budget": Budget,
+    "exact_match": ExactMatch,
+    "json_valid": JsonValid,
+    "field_f1": FieldF1,
+    "regex": Regex,
+    "tool_sequence": ToolSequence,
+    "budget": Budget,
 }
 
 

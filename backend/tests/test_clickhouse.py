@@ -16,7 +16,11 @@ pytestmark = pytest.mark.skipif(not URL, reason="CLICKHOUSE_URL not set")
 
 @pytest.fixture
 def sink():
-    s = ClickHouseSink(URL or "", password=os.environ.get("CLICKHOUSE_PASSWORD", ""))
+    admin = ClickHouseSink(URL or "", password=os.environ.get("CLICKHOUSE_PASSWORD", ""))
+    admin.client.command("CREATE DATABASE IF NOT EXISTS ate_test")
+    s = ClickHouseSink(
+        URL or "", password=os.environ.get("CLICKHOUSE_PASSWORD", ""), database="ate_test"
+    )
     s.client.command("DROP TABLE IF EXISTS spans")
     s.create_schema()
     return s
