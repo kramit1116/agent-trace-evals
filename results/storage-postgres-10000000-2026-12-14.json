@@ -1,0 +1,45 @@
+{
+  "rows": 10000000,
+  "insert_seconds": 154.6,
+  "bytes": 9656344576,
+  "queries": {
+    "trace_by_id": {
+      "reps": 100,
+      "p50_ms": 0.82,
+      "p95_ms": 1.74,
+      "max_ms": 2.04
+    },
+    "attribute_search": {
+      "reps": 100,
+      "p50_ms": 55.04,
+      "p95_ms": 138.83,
+      "max_ms": 345.41
+    },
+    "cost_by_model_per_day": {
+      "reps": 7,
+      "p50_ms": 5607.79,
+      "p95_ms": 5906.25,
+      "max_ms": 5906.25
+    },
+    "p95_latency_by_span_name": {
+      "reps": 7,
+      "p50_ms": 6811.54,
+      "p95_ms": 7265.12,
+      "max_ms": 7265.12
+    },
+    "run_comparison_join": {
+      "reps": 7,
+      "p50_ms": 2951.17,
+      "p95_ms": 3112.91,
+      "max_ms": 3112.91
+    }
+  },
+  "spans_per_second_insert": 64669,
+  "bytes_per_span": 965.6,
+  "db": "postgres",
+  "target_spans": 10000000,
+  "date": "2026-12-14",
+  "commit": "8676eec",
+  "hardware": "4 vCPU cloud VM, Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+  "python": "3.13.18"
+}
