@@ -237,9 +237,7 @@ class Store:
             )
             return w.rowcount
 
-    def next_label_task(
-        self, project: str, judge: str, judge_version: str
-    ) -> dict[str, Any] | None:
+    def next_label_task(self, project: str, judge: str, judge_version: str) -> dict[str, Any]:
         """The next item a person has not labelled. The judge's verdict is NOT returned."""
         with self._conn() as c:
             row = c.execute(

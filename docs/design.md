@@ -137,6 +137,31 @@ The result and the hardware go to `results/storage-<date>.json` and a table in t
 good enough at this scale, the design switches to Postgres only and says so. The decision follows the
 numbers either way.
 
+### Result (milestone 3, measured 2026-12-14)
+
+Same 5,000-row batches into both; 4 vCPU cloud VM, Postgres 16 (not 17: the session's version) with
+shared_buffers 2 GB, ClickHouse 26.11 in Docker, one run each, synthetic spans (`bench/storage_compare.py`,
+raw files `results/storage-*.json`). Postgres does not enforce uniqueness here, which favours it.
+
+| 10 million spans | Postgres | ClickHouse |
+|---|---|---|
+| insert, spans/s | 64,700 | 88,600 |
+| bytes per span on disk | 966 | 148 |
+| trace by id, p50 / p95 ms | 0.8 / 1.7 | 17.6 / 27.2 |
+| attribute search, p50 / p95 ms | 55 / 139 | 2,483 / 3,303 |
+| cost by model per day, p50 ms | 5,608 | 590 |
+| p95 latency by span name, p50 ms | 6,812 | 791 |
+| run comparison join, p50 ms | 2,951 | 296 |
+
+At 1 million spans the picture is the same, with smaller gaps (`results/storage-*-1000000-*.json`).
+
+Decision: keep both. ClickHouse is 7 to 10 times faster on the aggregations and 6.5 times smaller, which is
+what cost and latency views need. Postgres is 20 to 40 times faster on a single trace and on attribute search,
+because of its B-tree and GIN indexes. Both are fast enough for a trace page. The weak spot is attribute and text
+search in ClickHouse: a scan, 2.5 s at 10 million spans. The UI always bounds the time range, which limits it;
+a skip index or a materialised attribute table is the next step if that is too slow. Postgres only would be
+acceptable below roughly 1 million spans, where every query here stays under 1 s.
+
 Rejected: Jaeger or Tempo as the store (no SQL for evals and cost), Elasticsearch/OpenSearch (heavy, weak
 for aggregations by comparison), TimescaleDB (a fair middle option, but it is still row storage with
 compression bolted on; can be added to the comparison if time allows).
@@ -315,4 +340,8 @@ Each milestone ends with its check passing from a fresh clone.
 
 ## 14. What failed or changed
 
-Nothing yet. The build adds entries here.
+- The UI is plain ES modules and CSS served by the API, not Next.js: no node service, no build step in the
+  image (package downloads inside `docker build` are blocked in the build session), one process fewer.
+- OTLP/JSON ids: the first ingest read them as base64 (protobuf's JSON mapping); the official JS exporter sends
+  hex, as the OTLP spec says. Found by the TypeScript SDK contract test; fixed in `decode.py`.
+- Postgres 16, not 17, in the measurement (what the session has).
