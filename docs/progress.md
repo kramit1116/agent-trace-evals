@@ -3,8 +3,8 @@
 ## Done (milestones from docs/design.md section 13)
 
 - M1 (mostly): compose with Postgres, ClickHouse, ingest, api, seed; `ci.yml` (backend, sdks, browser, compose
-  smoke; push to main and claude/ci only). NOT yet run: the Docker image build, `docker compose up` and CI itself
-  (needs one push to `claude/ci`; the session cannot build images).
+  smoke; push to main and claude/ci only). Docker build, `docker compose up` and CI have since run green on `claude/ci`
+  (runs 49314601346, 49360145226).
 - M2: ingest (OTLP protobuf/JSON/gzip, keys from env or Postgres with a TTL cache, validation, redaction, queue,
   batch writer, ack after commit, 503). Fixed: OTLP/JSON ids are hex.
 - M3: storage comparison, `bench/storage_compare.py`, results in `results/storage-*.json`, table and decision in
@@ -18,7 +18,7 @@
 - M7 (partly): judge with recorded/OpenAI-compatible provider, agreement maths, labelling API and screen.
 - M8 (partly): `gate.py`, `ate gate` CLI, run comparison screen, A/A and power in
   `results/gate-power-2026-12-14.json` (false alarm 5.0/4.5/2.0 percent at n=100/300/1000, alpha 5 percent).
-- M9 (partly): kill test and storage results exist; ingest load and query latency over HTTP not measured.
+- M9 (partly): kill test and storage results exist; ingest load and query latency over HTTP now measured (`results/load-2026-12-14.json`).
 
 Tests: `CLICKHOUSE_URL=http://localhost:8123 CLICKHOUSE_PASSWORD=... POSTGRES_DSN=postgresql://.../ate_test uv run pytest`
 in `backend/` (76 pass). `cd e2e && npm test` for the browser tests (needs both databases).
@@ -30,8 +30,8 @@ in `backend/` (76 pass). `cd e2e && npm test` for the browser tests (needs both 
    (rules reader without the date and GSTIN patterns); show `ate gate` failing it; save raw output under `results/`.
    Loader for the fixture in `ate/seed.py`. Labelled recorded and synthetic.
 2. DONE: `ate gate --server`, retention (`retention.py`, tested), composite Action in `action/`. OPEN: SDK `run_dataset` upload helper to POST /api/runs; a CI job that uses `./action` against a server started in the job (expect failure on the worse run).
-3. Judge set of about 150 items + owner task "label the judge set" in STATE.md of the control repo; agreement stays
-   "pending" until then. Ground-truth labels reported separately.
+3. Judge set of about 150 items + owner task "label the judge set" in STATE.md of the control repo; DONE for ground truth
+   (`results/judge-ground-truth.json`); agreement with human labels stays "pending" until the owner labels. Ground-truth labels reported separately.
 4. DONE (`results/load-2026-12-14.json`, README written). Was: M9 ingest load test (spans/s, p95 ack latency over HTTP) and query latency on the API; `results/load-*`, `query-*`.
 5. M10: retention job (drop ClickHouse partitions older than project retention_days, test), redaction docs, README
    with diagram and results table pointing at `results/`, design section 14, push `claude/ci` once and fix CI.

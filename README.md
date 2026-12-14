@@ -76,7 +76,7 @@ synthetic data; the client, the servers and the databases share the machine).
 | Data loss when ingest is killed | 20 SIGKILLs under load, 68,400 spans acknowledged, 0 lost | `results/kill-2026-12-14.json` |
 | Ingest throughput | 11,489 spans/s with 8 clients, 200-span batches, 0 refused; ack latency p95 157 ms (the client shares the machine and is probably a limit) | `results/load-2026-12-14.json` |
 | Query latency (API, about 345,000 spans) | trace list p50 / p95 87 / 135 ms; one 200-span trace 12 / 15 ms; cost view 30 / 38 ms | `results/load-2026-12-14.json` |
-| Postgres vs ClickHouse, 10M spans | ClickHouse: 6.5x smaller, 7 to 10x faster aggregations; Postgres: 20 to 40x faster trace-by-id and attribute search | `results/storage-*-10000000-*.json`, design section 5 |
+| Postgres vs ClickHouse, 10M spans | ClickHouse: 6.5x smaller, about 8 to 10x faster aggregations (p50); Postgres: 21x and 45x faster trace-by-id and attribute search (p50) | `results/storage-*-10000000-*.json`, design section 5 |
 | Gate false-alarm rate (A/A, alpha 5%, margin 0) | 5.0% / 4.5% / 2.0% at 100 / 300 / 1000 items | `results/gate-power-2026-12-14.json` |
 | Gate power (margin 0) | catches a 5-point drop 20% / 44% / 91% of the time at 100 / 300 / 1000 items; 10 points 49% / 90% / 100% | same file |
 | Judge against ground truth (Claude Haiku 5.5, 160 synthetic items) | agrees on 160 of 160 (kappa 1.0, Wilson interval for agreement 0.977 to 1.0); cost 0.0066 USD | `results/judge-ground-truth.json` |
