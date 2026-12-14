@@ -25,12 +25,11 @@ in `backend/` (76 pass). `cd e2e && npm test` for the browser tests (needs both 
 
 ## Next (in this order)
 
-1. Dogfood (M5/M8): record invoice-audit-agent traces (rules reader on its synthetic dev invoices, digital ones need no
+1. PARTLY DONE: `bench/dogfood_runs.py` gates recorded per-invoice results of invoice-audit-agent (claude vs local, rules; `results/dogfood-gate-2026-12-14.txt`, `fixtures/invoice-audit/`). STILL OPEN: real traces fixture and a seed loader, a run in CI through the Action. Original text: record invoice-audit-agent traces (rules reader on its synthetic dev invoices, digital ones need no
    OCR) into an OTLP JSON fixture; dataset of invoices with references; a baseline run and a deliberately worse run
    (rules reader without the date and GSTIN patterns); show `ate gate` failing it; save raw output under `results/`.
    Loader for the fixture in `ate/seed.py`. Labelled recorded and synthetic.
-2. SDK `run_dataset` upload helper to POST /api/runs; `ate run`/`ate gate --server`; GitHub Action (composite, in
-   `action/`) and run it in this repo's CI.
+2. DONE: `ate gate --server`, retention (`retention.py`, tested), composite Action in `action/`. OPEN: SDK `run_dataset` upload helper to POST /api/runs; a CI job that uses `./action` against a server started in the job (expect failure on the worse run).
 3. Judge set of about 150 items + owner task "label the judge set" in STATE.md of the control repo; agreement stays
    "pending" until then. Ground-truth labels reported separately.
 4. M9: ingest load test (spans/s, p95 ack latency over HTTP) and query latency on the API; `results/load-*`, `query-*`.
