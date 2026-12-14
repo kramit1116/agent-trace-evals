@@ -1,32 +1,50 @@
 # Progress
 
-## Done
+## Done (milestones from docs/design.md section 13)
 
-- Design written: `docs/design.md` (2026-12-14).
-- Milestone 2 core (ingest, in memory only): OTLP protobuf/JSON/gzip decode, per-project keys, validation with
-  partial success, GenAI mapping (`semconv.py`), redaction, bounded queue, batch writer that acknowledges after
-  commit, 503 + Retry-After, health and metrics. 18 tests in `backend/tests/test_ingest.py`.
-- Gate statistics (`backend/src/ate/stats.py`): Wilson, bootstrap, exact McNemar, Holm, paired gate with a
-  30-item minimum. Checked against scipy; A/A false-alarm test passes.
+- M1 (mostly): compose with Postgres, ClickHouse, ingest, api, seed; `ci.yml` (backend, sdks, browser, compose
+  smoke; push to main and claude/ci only). NOT yet run: the Docker image build, `docker compose up` and CI itself
+  (needs one push to `claude/ci`; the session cannot build images).
+- M2: ingest (OTLP protobuf/JSON/gzip, keys from env or Postgres with a TTL cache, validation, redaction, queue,
+  batch writer, ack after commit, 503). Fixed: OTLP/JSON ids are hex.
+- M3: storage comparison, `bench/storage_compare.py`, results in `results/storage-*.json`, table and decision in
+  design section 5.
+- M4: query API (`query.py`, `api.py`) over ClickHouse; web UI (`backend/src/ate/web`) with trace list and
+  search, tree + timeline, cost, runs, comparison, labelling. Playwright + axe at 390/820/1440 (`e2e/`), screenshots in
+  `docs/screenshots/`.
+- M5 (partly): Python and TypeScript SDKs (`sdk/`), contract test `backend/tests/test_sdk_contract.py`.
+- M6: evaluators (`evaluators.py`), immutable dataset versions (Postgres trigger + content hash), runs with
+  intervals (`runner.py`), `store.py`.
+- M7 (partly): judge with recorded/OpenAI-compatible provider, agreement maths, labelling API and screen.
+- M8 (partly): `gate.py`, `ate gate` CLI, run comparison screen, A/A and power in
+  `results/gate-power-2026-12-14.json` (false alarm 5.0/4.5/2.0 percent at n=100/300/1000, alpha 5 percent).
+- M9 (partly): kill test and storage results exist; ingest load and query latency over HTTP not measured.
 
-- ClickHouse sink (`clickhouse_sink.py`, ReplacingMergeTree, dedup token per batch) tested against a real server
-  (`CLICKHOUSE_URL=... pytest tests/test_clickhouse.py`); official OTel Python exporter end to end
-  (`tests/test_e2e_exporter.py`); `compose.yaml` and `backend/Dockerfile` written.
-- Kill test (`bench/kill_test.py`): 20 SIGKILLs under 8 workers, 68,400 acknowledged spans, 0 lost
-  (`results/kill-2026-12-14.json`). Single run on a 4-cpu cloud VM; ClickHouse in Docker.
+Tests: `CLICKHOUSE_URL=http://localhost:8123 CLICKHOUSE_PASSWORD=... POSTGRES_DSN=postgresql://.../ate_test uv run pytest`
+in `backend/` (76 pass). `cd e2e && npm test` for the browser tests (needs both databases).
 
-## Next
+## Next (in this order)
 
-- Milestone 1 leftovers: Docker image build and `docker compose up` NOT verified (the session's builder cannot reach
-  PyPI or ghcr.io; the ingest ran natively against ClickHouse in Docker). Verify once on claude/ci. Add Postgres, web service,
-  `.github/workflows/ci.yml` (on push to main and claude/ci only; actions pinned to SHAs, which could not be looked
-  up in this session because the GitHub scope does not cover them; use only git/pip/npm, as invoice-audit-agent does).
-- Then milestones 3 to 10 in the order of section 13 of the design. Kill test needs the real ClickHouse sink.
-- Verify the pinned semconv version (`semconv.py`, currently 1.37.0 unchecked) against the official repo.
+1. Dogfood (M5/M8): record invoice-audit-agent traces (rules reader on its synthetic dev invoices, digital ones need no
+   OCR) into an OTLP JSON fixture; dataset of invoices with references; a baseline run and a deliberately worse run
+   (rules reader without the date and GSTIN patterns); show `ate gate` failing it; save raw output under `results/`.
+   Loader for the fixture in `ate/seed.py`. Labelled recorded and synthetic.
+2. SDK `run_dataset` upload helper to POST /api/runs; `ate run`/`ate gate --server`; GitHub Action (composite, in
+   `action/`) and run it in this repo's CI.
+3. Judge set of about 150 items + owner task "label the judge set" in STATE.md of the control repo; agreement stays
+   "pending" until then. Ground-truth labels reported separately.
+4. M9: ingest load test (spans/s, p95 ack latency over HTTP) and query latency on the API; `results/load-*`, `query-*`.
+5. M10: retention job (drop ClickHouse partitions older than project retention_days, test), redaction docs, README
+   with diagram and results table pointing at `results/`, design section 14, push `claude/ci` once and fix CI.
+6. Verify semconv version (`semconv.py`, 1.37.0 unchecked).
+7. Interview notes (30 questions) in control repo `interview-notes/agent-trace-evals.md`.
 
 ## Known problems
 
-- Human labels for the judge set must come from the owner; report judge agreement as pending until then.
-- Bootstrap gate is anticonservative with very few items; hence `min_items=30` returns "inconclusive". Power table
-  (design section 8) is not yet produced.
-- Trace summaries and the "missing parent" view are not built yet (no query side).
+- Judge agreement with humans is pending (needs the owner's labels).
+- Attribute and text search in ClickHouse is a scan: 2.5 s p50 at 10M spans (design section 5).
+- Storage comparison ran on Postgres 16, single run each, synthetic data.
+- Bootstrap gate is anticonservative for very few items; below 30 items the gate says inconclusive.
+- The kill test, storage test and e2e tests use ClickHouse in a local container; none of this has run in CI yet.
+- TypeScript SDK pins `@opentelemetry/api` 1.10.0 through an npm override because `sdk-trace-base` 2.12 declares
+  a peer range below it; it works in the contract test.

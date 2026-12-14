@@ -1,0 +1,33 @@
+{
+  "what": "fraction of simulations in which the gate FAILED the candidate; the 0pt column is the false-alarm rate",
+  "alpha": 0.05,
+  "margin": 0.0,
+  "resamples": 1000,
+  "simulations_per_cell": 200,
+  "rates": {
+    "100": {
+      "0pt": 0.05,
+      "1pt": 0.08,
+      "2pt": 0.085,
+      "5pt": 0.205,
+      "10pt": 0.485
+    },
+    "300": {
+      "0pt": 0.045,
+      "1pt": 0.09,
+      "2pt": 0.16,
+      "5pt": 0.44,
+      "10pt": 0.895
+    },
+    "1000": {
+      "0pt": 0.02,
+      "1pt": 0.11,
+      "2pt": 0.295,
+      "5pt": 0.905,
+      "10pt": 1.0
+    }
+  },
+  "date": "2026-12-14",
+  "commit": "15ba928",
+  "hardware": "4 vCPU cloud VM, Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39"
+}
