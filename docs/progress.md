@@ -52,3 +52,7 @@ CI passed on `claude/ci` (all four jobs, compose and the gate Action included). 
 - CI ran once (green) on claude/ci; push there again only at stage ends.
 - TypeScript SDK pins `@opentelemetry/api` 1.10.0 through an npm override because `sdk-trace-base` 2.12 declares
   a peer range below it; it works in the contract test.
+
+## Fix stage (2026-12-14)
+
+Review findings 1-7 and 9 fixed with tests (nested and word-matched redaction, CLI exit 2 on errors, random dedup tokens, streamed body limit, judge errors raise). Finding 8 (no judge agreement) is left for the measure stage: run a judge on a ground-truth set through `jobs/` (anthropic kind, within the 3 USD cap) and save the agreement under `results/`; the human labels need the owner (see STATE.md).
