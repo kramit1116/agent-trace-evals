@@ -3,9 +3,12 @@
 from __future__ import annotations
 
 import time
+from pathlib import Path
 from typing import Annotated, Any
 
 from fastapi import APIRouter, Depends, FastAPI, Header, HTTPException, Query, Response
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
 from pydantic import BaseModel, Field
 
@@ -261,6 +264,13 @@ def create_api(
         return {"source": source, "status": "ok", **res}
 
     app.include_router(router)
+
+    web = Path(__file__).with_name("web")
+    app.mount("/ui", StaticFiles(directory=web), name="ui")
+
+    @app.get("/", include_in_schema=False)
+    def index() -> FileResponse:
+        return FileResponse(web / "index.html")
 
     @app.get("/healthz")
     def healthz() -> dict[str, str]:
