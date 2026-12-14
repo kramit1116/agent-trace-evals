@@ -138,7 +138,8 @@ def test_labelling_hides_the_judge_verdict_and_reports_agreement(c):
                 "/api/labels",
                 headers=H,
                 json={
-                    **{"judge": "j", "judge_version": "1-x"},
+                    "judge": "j",
+                    "judge_version": "1-x",
                     "item_key": t["item_key"],
                     "human_pass": truth,
                     "labeler": "me",
