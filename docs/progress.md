@@ -32,7 +32,7 @@ in `backend/` (76 pass). `cd e2e && npm test` for the browser tests (needs both 
 2. DONE: `ate gate --server`, retention (`retention.py`, tested), composite Action in `action/`. OPEN: SDK `run_dataset` upload helper to POST /api/runs; a CI job that uses `./action` against a server started in the job (expect failure on the worse run).
 3. Judge set of about 150 items + owner task "label the judge set" in STATE.md of the control repo; agreement stays
    "pending" until then. Ground-truth labels reported separately.
-4. M9: ingest load test (spans/s, p95 ack latency over HTTP) and query latency on the API; `results/load-*`, `query-*`.
+4. DONE (`results/load-2026-12-14.json`, README written). Was: M9 ingest load test (spans/s, p95 ack latency over HTTP) and query latency on the API; `results/load-*`, `query-*`.
 5. M10: retention job (drop ClickHouse partitions older than project retention_days, test), redaction docs, README
    with diagram and results table pointing at `results/`, design section 14, push `claude/ci` once and fix CI.
 6. Verify semconv version (`semconv.py`, 1.37.0 unchecked).
