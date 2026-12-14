@@ -3,6 +3,7 @@ import time
 
 import pytest
 from conftest import KEY, make_request, post, shuffled
+from fastapi.testclient import TestClient
 from google.protobuf import json_format
 
 from ate.app import create_app, key_hash
@@ -262,3 +263,89 @@ def test_database_keys_are_cached_revocable_and_survive_a_database_outage():
         live.clear()  # key revoked
         time.sleep(0.25)
         assert ok() == 401
+
+
+def test_secret_keys_are_dropped_at_every_level():
+    from ate.redact import RedactionRules
+
+    out = RedactionRules().apply(
+        {
+            "http.request.header": {"authorization": "Basic dXNlcjpwYXNz", "accept": "json"},
+            "tool.args": {
+                "db_password": "hunter2",
+                "table": "users",
+                "nested": [{"x-api-key": "k"}],
+            },
+        }
+    )
+    assert out == {
+        "http.request.header": {"accept": "json"},
+        "tool.args": {"table": "users", "nested": [{}]},
+    }
+
+
+def test_secret_keys_in_an_otlp_kvlist_are_dropped(client, sink):
+    req = make_request(1)
+    span = req.resource_spans[0].scope_spans[0].spans[0]
+    kv = span.attributes.add(key="tool.args").value.kvlist_value
+    kv.values.add(key="password").value.string_value = "hunter2"
+    kv.values.add(key="query").value.string_value = "select 1"
+    post(client, req)
+    stored = next(iter(sink.distinct().values())).attributes
+    assert "hunter2" not in repr(stored)
+    assert "select 1" in repr(stored)
+
+
+def test_standard_genai_names_survive_redaction():
+    from ate.redact import RedactionRules
+    from ate.semconv import GENAI_COLUMNS
+
+    names = [n for names in GENAI_COLUMNS.values() for n in names]
+    names += [
+        "gen_ai.request.max_tokens",
+        "gen_ai.request.temperature",
+        "gen_ai.usage.input_tokens",
+    ]
+    out = RedactionRules().apply({n: 1 for n in names})
+    assert set(out) == set(names)
+
+
+@pytest.mark.parametrize(
+    "key",
+    [
+        "password",
+        "db_password",
+        "X-Api-Key",
+        "apiKey",
+        "http.cookie",
+        "access_token",
+        "client.secret",
+    ],
+)
+def test_secret_looking_key_names_are_dropped(key):
+    from ate.redact import RedactionRules
+
+    assert RedactionRules().apply({key: "v"}) == {}
+
+
+def test_oversized_chunked_body_is_refused_without_content_length(client):
+    def chunks():
+        for _ in range(12):
+            yield b"\0" * (1024 * 1024)
+
+    r = client.post(
+        "/v1/traces",
+        content=chunks(),
+        headers={"content-type": "application/x-protobuf", "authorization": f"Bearer {KEY}"},
+    )
+    assert r.status_code == 413
+
+
+def test_dedup_tokens_are_random_per_batch_not_counters():
+    sink = MemorySink()
+    app = create_app(sink, {key_hash(KEY): "p1"}, batch_ms=1)
+    with TestClient(app) as c:
+        for t in (1, 2, 3):
+            assert post(c, make_request(1, trace=t)).status_code == 200
+    assert len(sink.tokens) == 3
+    assert all(len(t) == 32 and int(t, 16) >= 0 for t in sink.tokens)  # uuid4 hex, no "-1", "-2"
