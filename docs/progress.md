@@ -21,7 +21,7 @@
 - M9 (partly): kill test and storage results exist; ingest load and query latency over HTTP now measured (`results/load-2026-12-14.json`).
 
 Tests: `CLICKHOUSE_URL=http://localhost:8123 CLICKHOUSE_PASSWORD=... POSTGRES_DSN=postgresql://.../ate_test uv run pytest`
-in `backend/` (76 pass). `cd e2e && npm test` for the browser tests (needs both databases).
+in `backend/` (104 tests; CI: 103 passed, 1 skipped). `cd e2e && npm test` for the browser tests (needs both databases).
 
 ## Next (in this order)
 
@@ -34,9 +34,9 @@ in `backend/` (76 pass). `cd e2e && npm test` for the browser tests (needs both 
    (`results/judge-ground-truth.json`); agreement with human labels stays "pending" until the owner labels. Ground-truth labels reported separately.
 4. DONE (`results/load-2026-12-14.json`, README written). Was: M9 ingest load test (spans/s, p95 ack latency over HTTP) and query latency on the API; `results/load-*`, `query-*`.
 5. M10: retention job (drop ClickHouse partitions older than project retention_days, test), redaction docs, README
-   with diagram and results table pointing at `results/`, design section 14, push `claude/ci` once and fix CI.
+   with diagram and results table pointing at `results/`, design section 14, push `claude/ci` once and fix CI. DONE.
 6. Verify semconv version DONE (1.45.0, tests/test_semconv.py).
-7. Interview notes (30 questions) in control repo `interview-notes/agent-trace-evals.md`.
+7. DONE: interview notes (30 questions) in control repo `interview-notes/agent-trace-evals.md`.
 
 ## Status at end of build stage
 
@@ -49,7 +49,7 @@ CI passed on `claude/ci` (all four jobs, compose and the gate Action included). 
 - Attribute and text search in ClickHouse is a scan: 2.5 s p50 at 10M spans (design section 5).
 - Storage comparison ran on Postgres 16, single run each, synthetic data.
 - Bootstrap gate is anticonservative for very few items; below 30 items the gate says inconclusive.
-- CI ran once (green) on claude/ci; push there again only at stage ends.
+- CI ran green twice on claude/ci (49314601346, 49360145226); push there again only at stage ends.
 - TypeScript SDK pins `@opentelemetry/api` 1.10.0 through an npm override because `sdk-trace-base` 2.12 declares
   a peer range below it; it works in the contract test.
 
