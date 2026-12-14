@@ -1,0 +1,45 @@
+{
+  "rows": 1000000,
+  "insert_seconds": 11.6,
+  "bytes": 171207721,
+  "queries": {
+    "trace_by_id": {
+      "reps": 100,
+      "p50_ms": 12.9,
+      "p95_ms": 17.58,
+      "max_ms": 21.44
+    },
+    "attribute_search": {
+      "reps": 100,
+      "p50_ms": 351.61,
+      "p95_ms": 486.17,
+      "max_ms": 543.71
+    },
+    "cost_by_model_per_day": {
+      "reps": 7,
+      "p50_ms": 95.46,
+      "p95_ms": 107.77,
+      "max_ms": 107.77
+    },
+    "p95_latency_by_span_name": {
+      "reps": 7,
+      "p50_ms": 97.86,
+      "p95_ms": 108.97,
+      "max_ms": 108.97
+    },
+    "run_comparison_join": {
+      "reps": 7,
+      "p50_ms": 45.87,
+      "p95_ms": 52.63,
+      "max_ms": 52.63
+    }
+  },
+  "spans_per_second_insert": 86211,
+  "bytes_per_span": 171.2,
+  "db": "clickhouse",
+  "target_spans": 1000000,
+  "date": "2026-12-14",
+  "commit": "4f892bb",
+  "hardware": "4 vCPU cloud VM, Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+  "python": "3.13.18"
+}
