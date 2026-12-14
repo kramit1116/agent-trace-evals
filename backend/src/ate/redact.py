@@ -16,6 +16,8 @@ DEFAULT_KEY_PATTERNS = (
     "secret",
     "token",
 )
+# patterns that are common inside harmless names (`max_tokens`), so they match word endings only
+WHOLE_WORD_PATTERNS = {"token"}
 CONTENT_KEYS = ("gen_ai.input.messages", "gen_ai.output.messages", "gen_ai.system_instructions")
 
 _PATTERNS: list[tuple[str, re.Pattern[str]]] = [
@@ -75,14 +77,26 @@ class RedactionRules:
         return text
 
     def is_secret_key(self, key: str) -> bool:
-        """True when a whole word of the key (or run of words) names a secret.
+        """True when the key names a secret.
 
-        `max_tokens` is not secret: the word is `tokens`, not `token`. `db_password` is.
+        `password`, `secret`, `authorization`, `cookie`, `api_key` and `apikey` match anywhere in the
+        name (`dbpassword`, `x-api-key`). `token` matches a word that ends with it, because
+        `gen_ai.request.max_tokens` must survive while `access_token` and `authToken` do not.
         """
         if key.lower().startswith("gen_ai.usage."):
             return False
+        flat = "".join(_segments(key))
         words = _segments(key)
-        return any(_has_run(words, _segments(p)) for p in self.key_patterns)
+        for pattern in self.key_patterns:
+            flat_pattern = "".join(_segments(pattern))
+            if flat_pattern in WHOLE_WORD_PATTERNS:
+                if any(
+                    w.endswith(flat_pattern) for w in words
+                ):  # `token`, `authtoken`, not `tokens`
+                    return True
+            elif flat_pattern in flat:
+                return True
+        return False
 
     def apply(self, attrs: dict[str, Any]) -> dict[str, Any]:
         out: dict[str, Any] = {}

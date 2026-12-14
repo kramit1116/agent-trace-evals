@@ -349,3 +349,21 @@ def test_dedup_tokens_are_random_per_batch_not_counters():
             assert post(c, make_request(1, trace=t)).status_code == 200
     assert len(sink.tokens) == 3
     assert all(len(t) == 32 and int(t, 16) >= 0 for t in sink.tokens)  # uuid4 hex, no "-1", "-2"
+
+
+@pytest.mark.parametrize(
+    "key",
+    [
+        "dbpassword",
+        "accesstoken",
+        "authToken",
+        "mysecret",
+        "xapikey",
+        "refresh_token",
+        "DB_PASSWORD",
+    ],
+)
+def test_secret_names_written_as_one_word_are_still_dropped(key):
+    from ate.redact import RedactionRules
+
+    assert RedactionRules().apply({key: "v"}) == {}
