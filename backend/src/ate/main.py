@@ -30,7 +30,9 @@ structlog.configure(
 
 def _sink() -> ClickHouseSink:
     return ClickHouseSink(
-        os.environ["CLICKHOUSE_URL"], password=os.environ.get("CLICKHOUSE_PASSWORD", "")
+        os.environ["CLICKHOUSE_URL"],
+        password=os.environ.get("CLICKHOUSE_PASSWORD", ""),
+        database=os.environ.get("CLICKHOUSE_DATABASE", "default"),
     )
 
 

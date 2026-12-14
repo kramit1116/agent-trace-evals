@@ -1,6 +1,7 @@
 // No framework: a hash router and a tiny element helper. All text goes through textContent, never innerHTML.
 const main = document.getElementById("main");
 const KEY = "ate.key";
+let loginNote = "";
 const getKey = () => { try { return sessionStorage.getItem(KEY) || ""; } catch { return ""; } };
 const setKey = (k) => { try { k ? sessionStorage.setItem(KEY, k) : sessionStorage.removeItem(KEY); } catch { /* private mode */ } };
 
@@ -18,7 +19,7 @@ function h(tag, attrs = {}, ...kids) {
 
 async function api(path, opts = {}) {
   const r = await fetch(path, { ...opts, headers: { ...(opts.headers || {}), authorization: `Bearer ${getKey()}`, "content-type": "application/json" } });
-  if (r.status === 401) { setKey(""); route(); throw new Error("Key rejected"); }
+  if (r.status === 401) { setKey(""); loginNote = "That key was not accepted. Check it and try again."; route(); throw new Error("Key rejected"); }
   const body = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(body.detail || `Request failed (${r.status})`);
   return body;
@@ -34,7 +35,9 @@ function login() {
   main.replaceChildren(h("form", { class: "login", onsubmit: (e) => { e.preventDefault(); setKey(input.value.trim()); route(); } },
     h("h1", {}, "Sign in"),
     h("p", { class: "muted" }, "Enter an API key for your project. It stays in this tab only."),
+    loginNote ? h("p", { class: "state error", role: "alert" }, loginNote) : null,
     h("label", { for: "key" }, "API key", input), h("button", { type: "submit" }, "Continue")));
+  loginNote = "";
   input.focus();
 }
 
@@ -76,7 +79,7 @@ async function tracesPage(params) {
       h("td", {}, t.errors ? h("span", { class: "tag bad" }, `${t.errors} error${t.errors > 1 ? "s" : ""}`) : h("span", { class: "tag ok" }, "ok"),
         t.orphans ? h("span", { class: "tag warn", title: "Some spans point at a parent that has not arrived" }, " incomplete") : null)));
     out.replaceChildren(
-      h("div", { class: "table-wrap" }, h("table", {},
+      h("div", { class: "table-wrap", tabindex: "0", role: "region", "aria-label": "Scrollable table" }, h("table", {},
         h("caption", { class: "sr" }, "Traces, newest first"),
         h("thead", {}, h("tr", {}, ...[["Root span", ""], ["Started (UTC)", ""], ["Duration", "num"], ["Spans", "num"], ["Tokens", "num"], ["Cost", "num"], ["Status", ""]].map(([t, c]) => h("th", { scope: "col", class: c }, t)))),
         h("tbody", {}, rows))),
@@ -108,7 +111,7 @@ async function tracePage(id) {
   function renderDetail() {
     const n = selected;
     const attrs = Object.entries(n.attributes);
-    detail.replaceChildren(
+    detail.replaceChildren(...[
       h("h2", {}, n.name),
       h("dl", { class: "summary" },
         ...[["Duration", fmtDur(n.end_ns - n.start_ns)], ["Status", n.status_code === 2 ? `error${n.status_message ? `: ${n.status_message}` : ""}` : "ok"],
@@ -116,13 +119,14 @@ async function tracePage(id) {
             ["Cost", fmtUsd(n.cost_usd)], ["Span id", n.span_id]].map(([k, v]) => h("div", {}, h("dt", {}, k), h("dd", { class: k === "Span id" ? "mono" : "" }, v)))),
       n.orphan ? h("p", { class: "tag warn" }, "Its parent span has not arrived (late or lost).") : null,
       attrs.length ? h("pre", { tabindex: "0", "aria-label": "Attributes" }, attrs.map(([k, v]) => `${k}: ${typeof v === "string" ? v : JSON.stringify(v)}`).join("\n")) : h("p", { class: "muted" }, "No other attributes."),
-      n.events.length ? h("pre", { tabindex: "0", "aria-label": "Events" }, JSON.stringify(n.events, null, 2)) : null);
+      n.events.length ? h("pre", { tabindex: "0", "aria-label": "Events" }, JSON.stringify(n.events, null, 2)) : null,
+    ].filter(Boolean));
   }
   function select(n, focus = false) {
     selected = n;
     for (const li of treeEl.querySelectorAll("[role=treeitem]")) {
       const on = li.dataset.span === n.span_id;
-      li.firstChild.setAttribute("aria-selected", on);
+      li.setAttribute("aria-selected", on);
       li.tabIndex = on ? 0 : -1;
       if (on && focus) li.focus();
     }
@@ -131,8 +135,8 @@ async function tracePage(id) {
   function build(nodes) {
     return nodes.map((n) => {
       const kids = n.children.length ? build(n.children) : null;
-      const li = h("li", { role: "treeitem", "data-span": n.span_id, "aria-expanded": kids ? "true" : false, tabindex: -1, "aria-label": `${n.name}, ${fmtDur(n.end_ns - n.start_ns)}` },
-        h("div", { class: "node", "aria-selected": "false", onclick: () => select(n) },
+      const li = h("li", { role: "treeitem", "data-span": n.span_id, "aria-expanded": kids ? "true" : false, "aria-selected": "false", tabindex: -1, "aria-label": `${n.name}, ${fmtDur(n.end_ns - n.start_ns)}` },
+        h("div", { class: "node", onclick: () => select(n) },
           h("span", { class: `kind ${kindOf(n)}`, "aria-hidden": "true" }), h("span", {}, n.name), h("span", { class: "dur" }, fmtDur(n.end_ns - n.start_ns))),
         kids ? h("ul", { role: "group" }, kids) : null);
       return li;
@@ -165,7 +169,7 @@ async function tracePage(id) {
     h("dl", { class: "summary" }, ...[["Duration", fmtDur(t.duration_ns)], ["Spans", t.spans], ["Errors", t.errors],
       ["Tokens in / out", `${t.input_tokens.toLocaleString("en-US")} / ${t.output_tokens.toLocaleString("en-US")}`], ["Cost", fmtUsd(t.cost_usd)], ["Trace id", t.trace_id]]
       .map(([k, v]) => h("div", {}, h("dt", {}, k), h("dd", { class: k === "Trace id" ? "mono" : "" }, v)))),
-    h("div", { class: "trace" }, h("div", { class: "panel" }, treeEl), h("div", { class: "panel" }, lanes, detail)));
+    h("div", { class: "trace" }, h("div", { class: "panel", tabindex: "0", role: "region", "aria-label": "Span tree" }, treeEl), h("div", { class: "panel", tabindex: "0", role: "region", "aria-label": "Timeline and span details" }, lanes, detail)));
   select(selected);
   treeEl.querySelector("[role=treeitem]").tabIndex = 0;
 }
@@ -177,7 +181,7 @@ async function costsPage() {
     const { rows } = await api("/api/costs");
     if (!rows.length) { main.replaceChildren(h("h1", {}, "Cost by model"), state("No model calls recorded yet.")); return; }
     main.replaceChildren(h("h1", {}, "Cost by model"), h("p", { class: "muted" }, "Prices come from the price table of this server. A model without a price shows as unknown, never as zero."),
-      h("div", { class: "table-wrap" }, h("table", {}, h("thead", {}, h("tr", {}, ...["Day", "Model", "Calls", "Input tokens", "Output tokens", "Cost"].map((x, i) => h("th", { scope: "col", class: i > 1 ? "num" : "" }, x)))),
+      h("div", { class: "table-wrap", tabindex: "0", role: "region", "aria-label": "Scrollable table" }, h("table", {}, h("thead", {}, h("tr", {}, ...["Day", "Model", "Calls", "Input tokens", "Output tokens", "Cost"].map((x, i) => h("th", { scope: "col", class: i > 1 ? "num" : "" }, x)))),
         h("tbody", {}, rows.map((r) => h("tr", {}, h("td", {}, r.day), h("td", {}, r.model || "(none)"), h("td", { class: "num" }, r.calls), h("td", { class: "num" }, r.input_tokens.toLocaleString("en-US")), h("td", { class: "num" }, r.output_tokens.toLocaleString("en-US")), h("td", { class: "num" }, fmtUsd(r.cost_usd))))))));
   } catch (e) { main.replaceChildren(h("h1", {}, "Cost by model"), state(e.message, "error")); }
 }
@@ -194,7 +198,7 @@ async function runsPage() {
     main.replaceChildren(h("h1", {}, "Runs"),
       h("form", { class: "filters", onsubmit: (e) => { e.preventDefault(); location.hash = `#/compare?base=${base.value}&cand=${cand.value}`; } },
         h("label", { for: "base" }, "Baseline", base), h("label", { for: "cand" }, "Candidate", cand), h("button", { type: "submit" }, "Compare")),
-      h("div", { class: "table-wrap" }, h("table", {}, h("thead", {}, h("tr", {}, ...["Run", "Label", "Dataset", "Items", "Created"].map((x) => h("th", { scope: "col" }, x)))),
+      h("div", { class: "table-wrap", tabindex: "0", role: "region", "aria-label": "Scrollable table" }, h("table", {}, h("thead", {}, h("tr", {}, ...["Run", "Label", "Dataset", "Items", "Created"].map((x) => h("th", { scope: "col" }, x)))),
         h("tbody", {}, runs.map((r) => h("tr", {}, h("td", {}, `#${r.id}`), h("td", {}, r.label || ""), h("td", { class: "mono" }, r.dataset), h("td", { class: "num" }, r.items), h("td", { class: "mono" }, r.created_at.slice(0, 19).replace("T", " "))))))));
   } catch (e) { main.replaceChildren(h("h1", {}, "Runs"), state(e.message, "error")); }
 }
@@ -208,12 +212,12 @@ async function comparePage(params) {
       h("div", { class: "card" }, h("div", { class: `verdict ${r.decision}` }, `Gate: ${r.decision.toUpperCase()}`),
         h("p", { class: "muted" }, `Dataset ${r.dataset}. Allowed drop ${r.margin}, significance ${r.alpha}, item-by-item comparison of run #${r.base} against #${r.cand}.`),
         ...r.warnings.map((w) => h("p", { class: "tag warn" }, w))),
-      h("div", { class: "table-wrap" }, h("table", {}, h("thead", {}, h("tr", {}, ...["Metric", "Verdict", "Items", "Baseline", "Candidate", "Difference", "Interval", "p (Holm)"].map((x, i) => h("th", { scope: "col", class: i > 1 && i !== 6 ? "num" : "" }, x)))),
+      h("div", { class: "table-wrap", tabindex: "0", role: "region", "aria-label": "Scrollable table" }, h("table", {}, h("thead", {}, h("tr", {}, ...["Metric", "Verdict", "Items", "Baseline", "Candidate", "Difference", "Interval", "p (Holm)"].map((x, i) => h("th", { scope: "col", class: i > 1 && i !== 6 ? "num" : "" }, x)))),
         h("tbody", {}, r.metrics.map((m) => h("tr", {}, h("td", {}, m.metric), h("td", {}, h("span", { class: `tag ${m.decision === "pass" ? "ok" : m.decision === "fail" ? "bad" : "warn"}` }, m.decision)),
           h("td", { class: "num" }, m.n), h("td", { class: "num" }, m.baseline_mean.toFixed(3)), h("td", { class: "num" }, m.candidate_mean.toFixed(3)), h("td", { class: "num" }, fixed(m.mean_diff)),
           h("td", { class: "mono" }, `[${fixed(m.lower)}, ${fixed(m.upper)}]`), h("td", { class: "num" }, m.p_adjusted.toFixed(4))))))),
       h("h2", {}, `Items that got worse (${r.worse_items.length})`),
-      r.worse_items.length ? h("div", { class: "table-wrap" }, h("table", {}, h("thead", {}, h("tr", {}, ...["Item", "Metric", "Baseline", "Candidate", "Why (candidate)"].map((x) => h("th", { scope: "col" }, x)))),
+      r.worse_items.length ? h("div", { class: "table-wrap", tabindex: "0", role: "region", "aria-label": "Scrollable table" }, h("table", {}, h("thead", {}, h("tr", {}, ...["Item", "Metric", "Baseline", "Candidate", "Why (candidate)"].map((x) => h("th", { scope: "col" }, x)))),
         h("tbody", {}, r.worse_items.slice(0, 100).map((w) => h("tr", {}, h("td", { class: "mono" }, w.item), h("td", {}, w.metric), h("td", { class: "num" }, w.baseline.toFixed(2)), h("td", { class: "num" }, w.candidate.toFixed(2)), h("td", {}, w.candidate_detail.explanation || "")))))) : state("No item scored lower."));
   } catch (e) { main.replaceChildren(h("h1", {}, "Run comparison"), state(e.message, "error"), h("p", {}, h("a", { href: "#/runs" }, "All runs"))); }
 }

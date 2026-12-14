@@ -55,7 +55,7 @@ tbody tr:hover { background: var(--sel); }
 .tree, .tree ul { list-style: none; margin: 0; padding: 0; }
 .tree ul { padding-left: 16px; border-left: 1px solid var(--line); margin-left: 8px; }
 .node { display: flex; gap: 8px; padding: 4px 8px; border-radius: 4px; cursor: pointer; align-items: baseline; }
-.node[aria-selected="true"] { background: var(--sel); font-weight: 600; }
+li[aria-selected="true"] > .node { background: var(--sel); font-weight: 600; }
 .node .kind { width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--bar-agent); }
 .node .kind.chat { background: var(--bar-chat); } .node .kind.execute_tool { background: var(--bar-tool); }
 .node .dur { margin-left: auto; color: var(--muted); font-size: var(--s-1); font-variant-numeric: tabular-nums; }
@@ -73,3 +73,4 @@ pre { background: var(--bg); padding: 8px; border-radius: 4px; overflow: auto; m
 .card { border: 1px solid var(--line); border-radius: 6px; background: var(--surface); padding: 16px; margin-bottom: 16px; }
 .choice { display: flex; gap: 12px; margin-top: 12px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 520px) { .filters { display: grid; grid-template-columns: 1fr 1fr; } .filters button { grid-column: 1 / -1; } }

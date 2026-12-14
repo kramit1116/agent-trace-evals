@@ -68,6 +68,15 @@ class ClickHouseSink:
         from urllib.parse import urlparse
 
         u = urlparse(url)
+        if database != "default":
+            admin = clickhouse_connect.get_client(
+                host=u.hostname or "localhost",
+                port=u.port or 8123,
+                username=user,
+                password=password,
+            )
+            admin.command(f"CREATE DATABASE IF NOT EXISTS `{database.replace('`', '')}`")
+            admin.close()
         self.client = clickhouse_connect.get_client(
             host=u.hostname or "localhost",
             port=u.port or 8123,

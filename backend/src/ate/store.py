@@ -255,9 +255,10 @@ class Store:
                 " FROM label_tasks t WHERE t.project_id=%s AND t.judge=%s AND t.judge_version=%s",
                 (project, judge, judge_version),
             ).fetchone()
+        counts = counts or {"total": 0, "done": 0}
         if row is None:
-            return None
-        return {**row, **(counts or {})}
+            return {"item_key": None, "payload": None, **counts}
+        return {**row, **counts}
 
     def answer_label(
         self,

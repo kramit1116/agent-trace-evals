@@ -231,8 +231,7 @@ def create_api(
     def next_task(
         judge_name: str, judge_version: str, proj: str = Depends(project)
     ) -> dict[str, Any]:
-        t = need_store().next_label_task(proj, judge_name, judge_version)
-        return t or {"item_key": None, "total": 0, "done": 0}
+        return need_store().next_label_task(proj, judge_name, judge_version)
 
     @router.post("/labels")
     def answer(body: LabelAnswerIn, proj: str = Depends(project)) -> dict[str, Any]:
