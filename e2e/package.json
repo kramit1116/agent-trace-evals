@@ -1,0 +1,7 @@
+{
+  "name": "ate-e2e",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test --test-timeout=240000 ui.test.mjs" },
+  "devDependencies": { "axe-core": "4.14.1", "playwright": "1.63.0" }
+}
