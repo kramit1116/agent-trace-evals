@@ -1,0 +1,31 @@
+### baseline claude -> candidate local
+gate FAIL  dataset invoice-audit-test@1  margin 0.02  alpha 0.05
+
+metric              verdict           n    base    cand     diff  interval             p adj  test
+findings_exact      fail            150   0.953   0.480   -0.473  [-0.560, -0.393]        0.0004  shifted paired bootstrap
+reading_exact       fail            150   0.473   0.053   -0.420  [-0.500, -0.340]        0.0004  shifted paired bootstrap
+
+
+### baseline claude -> candidate claude
+gate PASS  dataset invoice-audit-test@1  margin 0.02  alpha 0.05
+
+metric              verdict           n    base    cand     diff  interval             p adj  test
+findings_exact      pass            150   0.953   0.953   +0.000  [+0.000, +0.000]        1.0000  shifted paired bootstrap
+reading_exact       pass            150   0.473   0.473   +0.000  [+0.000, +0.000]        1.0000  shifted paired bootstrap
+
+
+### baseline local -> candidate cascade
+gate PASS  dataset invoice-audit-test@1  margin 0.02  alpha 0.05
+
+metric              verdict           n    base    cand     diff  interval             p adj  test
+findings_exact      pass            150   0.480   0.480   +0.000  [+0.000, +0.000]        1.0000  shifted paired bootstrap
+reading_exact       pass            150   0.053   0.053   +0.000  [+0.000, +0.000]        1.0000  shifted paired bootstrap
+
+
+### baseline claude -> candidate rules
+gate FAIL  dataset invoice-audit-test@1  margin 0.02  alpha 0.05
+
+metric              verdict           n    base    cand     diff  interval             p adj  test
+findings_exact      fail            150   0.953   0.027   -0.927  [-0.967, -0.880]        0.0004  shifted paired bootstrap
+reading_exact       fail            150   0.473   0.000   -0.473  [-0.553, -0.393]        0.0004  shifted paired bootstrap
+

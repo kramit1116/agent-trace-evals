@@ -1,0 +1,1572 @@
+{
+ "run": {
+  "date": "2026-12-14 13:47 UTC",
+  "commit": "537311e",
+  "uncommitted_changes": false,
+  "cpu": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+  "threads": 4,
+  "python": "3.13.16",
+  "tesseract": "tesseract 5.3.4",
+  "model": "Qwen3.5-2B-Q4_K_M",
+  "prompt_version": "3",
+  "model_hardware": "Tesla T4, llama.cpp b13171 CUDA",
+  "parse_workers": 4
+ },
+ "items": [
+  {
+   "id": "test-0001",
+   "layout": "counterfoil",
+   "expected": [],
+   "reported": [
+    "tax.type_wrong"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0002",
+   "layout": "letterhead",
+   "expected": [
+    "duplicate.exact"
+   ],
+   "reported": [
+    "duplicate.exact"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0003",
+   "layout": "counterfoil",
+   "expected": [
+    "order.item_not_ordered"
+   ],
+   "reported": [
+    "order.item_not_ordered",
+    "tax.type_wrong"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0004",
+   "layout": "letterhead",
+   "expected": [
+    "gstin.supplier_invalid"
+   ],
+   "reported": [
+    "gstin.supplier_invalid",
+    "invoice.number_format",
+    "order.not_found"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0005",
+   "layout": "counterfoil",
+   "expected": [
+    "tax.rate_wrong"
+   ],
+   "reported": [
+    "tax.rate_wrong"
+   ],
+   "all_fields_right": true
+  },
+  {
+   "id": "test-0006",
+   "layout": "letterhead",
+   "expected": [
+    "math.total",
+    "order.price_above"
+   ],
+   "reported": [
+    "gstin.buyer_wrong",
+    "math.total",
+    "order.price_above"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0007",
+   "layout": "counterfoil",
+   "expected": [],
+   "reported": [],
+   "all_fields_right": true
+  },
+  {
+   "id": "test-0008",
+   "layout": "letterhead",
+   "expected": [
+    "tax.type_wrong"
+   ],
+   "reported": [
+    "tax.amount_wrong",
+    "tax.rate_wrong",
+    "tax.type_wrong"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0009",
+   "layout": "counterfoil",
+   "expected": [
+    "math.total",
+    "receipt.quantity_above"
+   ],
+   "reported": [
+    "receipt.quantity_above",
+    "tax.type_wrong"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0010",
+   "layout": "letterhead",
+   "expected": [
+    "order.price_above"
+   ],
+   "reported": [
+    "order.price_above"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0011",
+   "layout": "counterfoil",
+   "expected": [],
+   "reported": [
+    "tax.type_wrong"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0012",
+   "layout": "letterhead",
+   "expected": [],
+   "reported": [
+    "gstin.buyer_wrong",
+    "invoice.number_format",
+    "order.not_found"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0013",
+   "layout": "counterfoil",
+   "expected": [
+    "order.not_found"
+   ],
+   "reported": [
+    "order.not_found",
+    "tax.type_wrong"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0014",
+   "layout": "letterhead",
+   "expected": [],
+   "reported": [
+    "gstin.supplier_unknown"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0015",
+   "layout": "counterfoil",
+   "expected": [
+    "duplicate.likely"
+   ],
+   "reported": [
+    "duplicate.likely"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0016",
+   "layout": "letterhead",
+   "expected": [],
+   "reported": [],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0017",
+   "layout": "counterfoil",
+   "expected": [
+    "receipt.quantity_above"
+   ],
+   "reported": [
+    "receipt.quantity_above"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0018",
+   "layout": "letterhead",
+   "expected": [
+    "tax.type_wrong"
+   ],
+   "reported": [
+    "gstin.buyer_wrong",
+    "tax.type_wrong"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0019",
+   "layout": "counterfoil",
+   "expected": [],
+   "reported": [],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0020",
+   "layout": "letterhead",
+   "expected": [],
+   "reported": [],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0021",
+   "layout": "counterfoil",
+   "expected": [
+    "tax.rate_wrong"
+   ],
+   "reported": [
+    "gstin.buyer_wrong",
+    "tax.rate_wrong",
+    "tax.type_wrong"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0022",
+   "layout": "letterhead",
+   "expected": [
+    "order.price_above"
+   ],
+   "reported": [
+    "invoice.number_format",
+    "order.not_found"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0023",
+   "layout": "counterfoil",
+   "expected": [
+    "math.line"
+   ],
+   "reported": [
+    "gstin.buyer_wrong",
+    "order.not_found"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0024",
+   "layout": "letterhead",
+   "expected": [],
+   "reported": [
+    "tax.rate_wrong"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0025",
+   "layout": "counterfoil",
+   "expected": [],
+   "reported": [
+    "tax.type_wrong"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0026",
+   "layout": "letterhead",
+   "expected": [],
+   "reported": [
+    "tax.amount_wrong",
+    "tax.rate_wrong"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0027",
+   "layout": "counterfoil",
+   "expected": [
+    "duplicate.exact"
+   ],
+   "reported": [
+    "duplicate.exact",
+    "math.total",
+    "order.item_not_ordered",
+    "tax.amount_wrong"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0028",
+   "layout": "letterhead",
+   "expected": [
+    "duplicate.likely"
+   ],
+   "reported": [
+    "duplicate.likely",
+    "tax.type_wrong"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0029",
+   "layout": "counterfoil",
+   "expected": [],
+   "reported": [],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0030",
+   "layout": "letterhead",
+   "expected": [
+    "duplicate.exact"
+   ],
+   "reported": [
+    "gstin.buyer_wrong",
+    "invoice.number_format",
+    "order.not_found"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0031",
+   "layout": "counterfoil",
+   "expected": [],
+   "reported": [
+    "tax.type_wrong"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0032",
+   "layout": "letterhead",
+   "expected": [
+    "math.total",
+    "order.price_above"
+   ],
+   "reported": [
+    "math.total",
+    "order.price_above",
+    "tax.type_wrong"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0033",
+   "layout": "counterfoil",
+   "expected": [],
+   "reported": [
+    "tax.type_wrong"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0034",
+   "layout": "letterhead",
+   "expected": [
+    "receipt.quantity_above"
+   ],
+   "reported": [
+    "receipt.quantity_above"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0035",
+   "layout": "counterfoil",
+   "expected": [],
+   "reported": [],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0036",
+   "layout": "letterhead",
+   "expected": [],
+   "reported": [
+    "order.item_not_ordered"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0037",
+   "layout": "counterfoil",
+   "expected": [],
+   "reported": [],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0038",
+   "layout": "letterhead",
+   "expected": [
+    "order.not_found"
+   ],
+   "reported": [
+    "invoice.number_format",
+    "order.not_found"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0039",
+   "layout": "counterfoil",
+   "expected": [],
+   "reported": [],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0040",
+   "layout": "letterhead",
+   "expected": [],
+   "reported": [
+    "invoice.number_format",
+    "order.not_found",
+    "tax.amount_wrong",
+    "tax.rate_wrong"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0041",
+   "layout": "counterfoil",
+   "expected": [
+    "gstin.supplier_invalid"
+   ],
+   "reported": [
+    "gstin.supplier_invalid"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0042",
+   "layout": "letterhead",
+   "expected": [
+    "order.not_found"
+   ],
+   "reported": [
+    "order.not_found"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0043",
+   "layout": "counterfoil",
+   "expected": [],
+   "reported": [],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0044",
+   "layout": "letterhead",
+   "expected": [],
+   "reported": [
+    "invoice.number_format",
+    "order.not_found"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0045",
+   "layout": "counterfoil",
+   "expected": [],
+   "reported": [],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0046",
+   "layout": "letterhead",
+   "expected": [
+    "tax.type_wrong"
+   ],
+   "reported": [
+    "invoice.number_format",
+    "math.total",
+    "order.not_found",
+    "tax.rate_wrong"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0047",
+   "layout": "counterfoil",
+   "expected": [
+    "gstin.buyer_wrong"
+   ],
+   "reported": [
+    "gstin.buyer_wrong"
+   ],
+   "all_fields_right": true
+  },
+  {
+   "id": "test-0048",
+   "layout": "letterhead",
+   "expected": [],
+   "reported": [],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0049",
+   "layout": "counterfoil",
+   "expected": [
+    "tax.rate_wrong"
+   ],
+   "reported": [
+    "tax.rate_wrong"
+   ],
+   "all_fields_right": true
+  },
+  {
+   "id": "test-0050",
+   "layout": "letterhead",
+   "expected": [],
+   "reported": [
+    "gstin.buyer_wrong",
+    "invoice.number_format",
+    "order.not_found"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0051",
+   "layout": "counterfoil",
+   "expected": [
+    "gstin.buyer_wrong"
+   ],
+   "reported": [],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0052",
+   "layout": "letterhead",
+   "expected": [],
+   "reported": [
+    "invoice.number_format",
+    "order.not_found"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0053",
+   "layout": "counterfoil",
+   "expected": [
+    "gstin.buyer_wrong"
+   ],
+   "reported": [
+    "gstin.buyer_wrong"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0054",
+   "layout": "letterhead",
+   "expected": [
+    "tax.type_wrong"
+   ],
+   "reported": [
+    "tax.type_wrong"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0055",
+   "layout": "counterfoil",
+   "expected": [
+    "order.item_not_ordered"
+   ],
+   "reported": [
+    "order.item_not_ordered",
+    "tax.type_wrong"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0056",
+   "layout": "letterhead",
+   "expected": [
+    "math.total"
+   ],
+   "reported": [
+    "math.total"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0057",
+   "layout": "counterfoil",
+   "expected": [],
+   "reported": [],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0058",
+   "layout": "letterhead",
+   "expected": [
+    "order.not_found"
+   ],
+   "reported": [
+    "order.not_found",
+    "tax.amount_wrong",
+    "tax.rate_wrong"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0059",
+   "layout": "counterfoil",
+   "expected": [
+    "gstin.supplier_invalid"
+   ],
+   "reported": [
+    "tax.type_wrong"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0060",
+   "layout": "letterhead",
+   "expected": [
+    "tax.rate_wrong"
+   ],
+   "reported": [
+    "tax.rate_wrong",
+    "tax.type_wrong"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0061",
+   "layout": "counterfoil",
+   "expected": [
+    "gstin.supplier_invalid"
+   ],
+   "reported": [
+    "gstin.supplier_invalid",
+    "tax.type_wrong"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0062",
+   "layout": "letterhead",
+   "expected": [
+    "order.quantity_above"
+   ],
+   "reported": [
+    "order.quantity_above"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0063",
+   "layout": "counterfoil",
+   "expected": [
+    "gstin.buyer_wrong"
+   ],
+   "reported": [
+    "gstin.buyer_wrong",
+    "tax.type_wrong"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0064",
+   "layout": "letterhead",
+   "expected": [],
+   "reported": [],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0065",
+   "layout": "counterfoil",
+   "expected": [
+    "duplicate.likely"
+   ],
+   "reported": [
+    "duplicate.likely"
+   ],
+   "all_fields_right": true
+  },
+  {
+   "id": "test-0066",
+   "layout": "letterhead",
+   "expected": [],
+   "reported": [
+    "math.total",
+    "tax.amount_wrong",
+    "tax.type_wrong"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0067",
+   "layout": "counterfoil",
+   "expected": [
+    "tax.amount_wrong"
+   ],
+   "reported": [
+    "tax.amount_wrong"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0068",
+   "layout": "letterhead",
+   "expected": [
+    "order.price_above"
+   ],
+   "reported": [
+    "invoice.number_format",
+    "order.not_found"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0069",
+   "layout": "counterfoil",
+   "expected": [],
+   "reported": [
+    "tax.type_wrong"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0070",
+   "layout": "letterhead",
+   "expected": [
+    "math.total",
+    "order.price_above"
+   ],
+   "reported": [
+    "math.total",
+    "order.price_above"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0071",
+   "layout": "counterfoil",
+   "expected": [
+    "tax.type_wrong"
+   ],
+   "reported": [],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0072",
+   "layout": "letterhead",
+   "expected": [
+    "tax.rate_wrong"
+   ],
+   "reported": [
+    "tax.rate_wrong"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0073",
+   "layout": "counterfoil",
+   "expected": [
+    "duplicate.exact"
+   ],
+   "reported": [
+    "duplicate.exact",
+    "tax.type_wrong"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0074",
+   "layout": "letterhead",
+   "expected": [],
+   "reported": [],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0075",
+   "layout": "counterfoil",
+   "expected": [
+    "order.quantity_above"
+   ],
+   "reported": [
+    "order.quantity_above"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0076",
+   "layout": "letterhead",
+   "expected": [],
+   "reported": [
+    "gstin.buyer_wrong"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0077",
+   "layout": "counterfoil",
+   "expected": [],
+   "reported": [
+    "tax.type_wrong"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0078",
+   "layout": "letterhead",
+   "expected": [],
+   "reported": [],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0079",
+   "layout": "counterfoil",
+   "expected": [],
+   "reported": [],
+   "all_fields_right": true
+  },
+  {
+   "id": "test-0080",
+   "layout": "letterhead",
+   "expected": [],
+   "reported": [],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0081",
+   "layout": "counterfoil",
+   "expected": [
+    "math.line"
+   ],
+   "reported": [
+    "math.line",
+    "tax.type_wrong"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0082",
+   "layout": "letterhead",
+   "expected": [
+    "tax.amount_wrong"
+   ],
+   "reported": [],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0083",
+   "layout": "counterfoil",
+   "expected": [
+    "math.line"
+   ],
+   "reported": [
+    "math.line"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0084",
+   "layout": "letterhead",
+   "expected": [
+    "math.total"
+   ],
+   "reported": [
+    "invoice.number_format",
+    "math.total",
+    "order.not_found"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0085",
+   "layout": "counterfoil",
+   "expected": [],
+   "reported": [
+    "tax.type_wrong"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0086",
+   "layout": "letterhead",
+   "expected": [],
+   "reported": [
+    "gstin.buyer_wrong",
+    "tax.rate_wrong"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0087",
+   "layout": "counterfoil",
+   "expected": [
+    "gstin.buyer_wrong",
+    "order.price_above"
+   ],
+   "reported": [
+    "order.price_above",
+    "tax.type_wrong"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0088",
+   "layout": "letterhead",
+   "expected": [
+    "order.price_above"
+   ],
+   "reported": [
+    "gstin.buyer_wrong",
+    "invoice.number_format",
+    "order.not_found"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0089",
+   "layout": "counterfoil",
+   "expected": [
+    "receipt.quantity_above",
+    "tax.type_wrong"
+   ],
+   "reported": [
+    "receipt.quantity_above",
+    "tax.type_wrong"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0090",
+   "layout": "letterhead",
+   "expected": [
+    "math.total",
+    "receipt.quantity_above"
+   ],
+   "reported": [
+    "gstin.buyer_wrong",
+    "invoice.number_format",
+    "math.total",
+    "order.not_found"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0091",
+   "layout": "counterfoil",
+   "expected": [
+    "receipt.quantity_above",
+    "tax.type_wrong"
+   ],
+   "reported": [
+    "receipt.quantity_above",
+    "tax.amount_wrong"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0092",
+   "layout": "letterhead",
+   "expected": [
+    "order.quantity_above"
+   ],
+   "reported": [
+    "order.quantity_above"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0093",
+   "layout": "counterfoil",
+   "expected": [],
+   "reported": [
+    "math.total"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0094",
+   "layout": "letterhead",
+   "expected": [],
+   "reported": [
+    "math.total",
+    "tax.rate_wrong",
+    "tax.type_wrong"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0095",
+   "layout": "counterfoil",
+   "expected": [
+    "gstin.buyer_wrong"
+   ],
+   "reported": [
+    "gstin.buyer_wrong"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0096",
+   "layout": "letterhead",
+   "expected": [],
+   "reported": [],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0097",
+   "layout": "counterfoil",
+   "expected": [],
+   "reported": [
+    "tax.type_wrong"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0098",
+   "layout": "letterhead",
+   "expected": [],
+   "reported": [],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0099",
+   "layout": "counterfoil",
+   "expected": [
+    "duplicate.likely"
+   ],
+   "reported": [
+    "duplicate.likely",
+    "gstin.buyer_wrong",
+    "tax.type_wrong"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0100",
+   "layout": "letterhead",
+   "expected": [],
+   "reported": [
+    "gstin.buyer_wrong",
+    "invoice.number_format",
+    "order.not_found"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0101",
+   "layout": "counterfoil",
+   "expected": [
+    "tax.type_wrong"
+   ],
+   "reported": [],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0102",
+   "layout": "letterhead",
+   "expected": [
+    "order.not_found"
+   ],
+   "reported": [
+    "order.not_found"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0103",
+   "layout": "counterfoil",
+   "expected": [],
+   "reported": [],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0104",
+   "layout": "letterhead",
+   "expected": [],
+   "reported": [],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0105",
+   "layout": "counterfoil",
+   "expected": [
+    "tax.amount_wrong"
+   ],
+   "reported": [
+    "tax.amount_wrong"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0106",
+   "layout": "letterhead",
+   "expected": [],
+   "reported": [],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0107",
+   "layout": "counterfoil",
+   "expected": [
+    "order.item_not_ordered"
+   ],
+   "reported": [
+    "order.item_not_ordered"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0108",
+   "layout": "letterhead",
+   "expected": [
+    "math.total"
+   ],
+   "reported": [
+    "math.total"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0109",
+   "layout": "counterfoil",
+   "expected": [
+    "order.item_not_ordered"
+   ],
+   "reported": [
+    "order.item_not_ordered"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0110",
+   "layout": "letterhead",
+   "expected": [],
+   "reported": [
+    "invoice.number_format",
+    "order.not_found"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0111",
+   "layout": "counterfoil",
+   "expected": [
+    "order.not_found"
+   ],
+   "reported": [
+    "order.not_found",
+    "tax.type_wrong"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0112",
+   "layout": "letterhead",
+   "expected": [
+    "order.quantity_above"
+   ],
+   "reported": [
+    "order.quantity_above"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0113",
+   "layout": "counterfoil",
+   "expected": [],
+   "reported": [
+    "tax.type_wrong"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0114",
+   "layout": "letterhead",
+   "expected": [
+    "order.price_above"
+   ],
+   "reported": [
+    "order.price_above"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0115",
+   "layout": "counterfoil",
+   "expected": [],
+   "reported": [
+    "math.total"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0116",
+   "layout": "letterhead",
+   "expected": [
+    "order.item_not_ordered"
+   ],
+   "reported": [
+    "order.item_not_ordered",
+    "tax.rate_wrong"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0117",
+   "layout": "counterfoil",
+   "expected": [],
+   "reported": [],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0118",
+   "layout": "letterhead",
+   "expected": [],
+   "reported": [
+    "invoice.number_format",
+    "order.not_found"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0119",
+   "layout": "counterfoil",
+   "expected": [
+    "math.line"
+   ],
+   "reported": [
+    "math.line"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0120",
+   "layout": "letterhead",
+   "expected": [],
+   "reported": [],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0121",
+   "layout": "counterfoil",
+   "expected": [],
+   "reported": [],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0122",
+   "layout": "letterhead",
+   "expected": [
+    "duplicate.likely"
+   ],
+   "reported": [
+    "duplicate.likely",
+    "tax.type_wrong"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0123",
+   "layout": "counterfoil",
+   "expected": [],
+   "reported": [
+    "order.not_found"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0124",
+   "layout": "letterhead",
+   "expected": [],
+   "reported": [],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0125",
+   "layout": "counterfoil",
+   "expected": [
+    "gstin.buyer_wrong",
+    "order.price_above"
+   ],
+   "reported": [
+    "gstin.buyer_wrong",
+    "order.price_above"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0126",
+   "layout": "letterhead",
+   "expected": [
+    "receipt.quantity_above"
+   ],
+   "reported": [
+    "receipt.quantity_above"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0127",
+   "layout": "counterfoil",
+   "expected": [
+    "duplicate.exact"
+   ],
+   "reported": [
+    "duplicate.exact",
+    "tax.type_wrong"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0128",
+   "layout": "letterhead",
+   "expected": [
+    "receipt.quantity_above"
+   ],
+   "reported": [
+    "receipt.quantity_above"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0129",
+   "layout": "counterfoil",
+   "expected": [
+    "math.line"
+   ],
+   "reported": [
+    "math.line"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0130",
+   "layout": "letterhead",
+   "expected": [
+    "duplicate.exact"
+   ],
+   "reported": [
+    "invoice.number_format",
+    "order.not_found"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0131",
+   "layout": "counterfoil",
+   "expected": [],
+   "reported": [],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0132",
+   "layout": "letterhead",
+   "expected": [
+    "order.price_above"
+   ],
+   "reported": [],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0133",
+   "layout": "counterfoil",
+   "expected": [
+    "order.quantity_above"
+   ],
+   "reported": [
+    "order.quantity_above",
+    "tax.type_wrong"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0134",
+   "layout": "letterhead",
+   "expected": [
+    "math.total"
+   ],
+   "reported": [
+    "math.total"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0135",
+   "layout": "counterfoil",
+   "expected": [
+    "duplicate.likely"
+   ],
+   "reported": [
+    "duplicate.likely",
+    "tax.type_wrong"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0136",
+   "layout": "letterhead",
+   "expected": [],
+   "reported": [
+    "invoice.number_format",
+    "order.not_found"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0137",
+   "layout": "counterfoil",
+   "expected": [
+    "math.total"
+   ],
+   "reported": [
+    "math.total",
+    "tax.type_wrong"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0138",
+   "layout": "letterhead",
+   "expected": [
+    "receipt.quantity_above"
+   ],
+   "reported": [
+    "receipt.quantity_above"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0139",
+   "layout": "counterfoil",
+   "expected": [
+    "gstin.supplier_invalid"
+   ],
+   "reported": [
+    "gstin.supplier_invalid"
+   ],
+   "all_fields_right": true
+  },
+  {
+   "id": "test-0140",
+   "layout": "letterhead",
+   "expected": [
+    "gstin.buyer_wrong",
+    "order.price_above"
+   ],
+   "reported": [
+    "gstin.buyer_wrong",
+    "order.price_above",
+    "tax.rate_wrong"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0141",
+   "layout": "counterfoil",
+   "expected": [
+    "order.item_not_ordered"
+   ],
+   "reported": [
+    "order.item_not_ordered"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0142",
+   "layout": "letterhead",
+   "expected": [
+    "order.quantity_above"
+   ],
+   "reported": [
+    "order.quantity_above"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0143",
+   "layout": "counterfoil",
+   "expected": [],
+   "reported": [],
+   "all_fields_right": true
+  },
+  {
+   "id": "test-0144",
+   "layout": "letterhead",
+   "expected": [
+    "tax.amount_wrong"
+   ],
+   "reported": [],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0145",
+   "layout": "counterfoil",
+   "expected": [
+    "receipt.quantity_above",
+    "tax.type_wrong"
+   ],
+   "reported": [
+    "receipt.quantity_above",
+    "tax.type_wrong"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0146",
+   "layout": "letterhead",
+   "expected": [
+    "math.total",
+    "receipt.quantity_above"
+   ],
+   "reported": [
+    "math.total",
+    "receipt.quantity_above",
+    "tax.amount_wrong",
+    "tax.type_wrong"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0147",
+   "layout": "counterfoil",
+   "expected": [
+    "tax.amount_wrong"
+   ],
+   "reported": [
+    "tax.amount_wrong"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0148",
+   "layout": "letterhead",
+   "expected": [],
+   "reported": [],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0149",
+   "layout": "counterfoil",
+   "expected": [],
+   "reported": [
+    "tax.type_wrong"
+   ],
+   "all_fields_right": false
+  },
+  {
+   "id": "test-0150",
+   "layout": "letterhead",
+   "expected": [
+    "receipt.quantity_above"
+   ],
+   "reported": [
+    "receipt.quantity_above"
+   ],
+   "all_fields_right": false
+  }
+ ]
+}
