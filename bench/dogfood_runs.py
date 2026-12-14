@@ -33,7 +33,9 @@ def main() -> None:
              "all_fields_right": s["all_fields_right"]}
             for s in d["samples"]
         ]  # fmt: skip
-        (out / f"test-{r}.items.json").write_text(json.dumps({"run": d["run"], "items": items}, indent=1))
+        (out / f"test-{r}.items.json").write_text(
+            json.dumps({"run": d["run"], "items": items}, indent=1)
+        )
         runs[r] = {
             "dataset": "invoice-audit-test@1",
             "versions": {"reading_exact": "1", "findings_exact": "1"},

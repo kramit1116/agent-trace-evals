@@ -42,7 +42,10 @@ def batch(client_id: int, seq: int, size: int = 200) -> bytes:
         s.name = "chat m" if i % 2 else "invoke_agent a"
         s.start_time_unix_nano = start + i * 1000
         s.end_time_unix_nano = start + i * 1000 + 5 * 10**6
-        for k, v in (("gen_ai.operation.name", "chat"), ("gen_ai.request.model", "claude-sonnet-5-5")):
+        for k, v in (
+            ("gen_ai.operation.name", "chat"),
+            ("gen_ai.request.model", "claude-sonnet-5-5"),
+        ):
             s.attributes.add(key=k).value.string_value = v
         s.attributes.add(key="gen_ai.usage.input_tokens").value.int_value = 500
         s.attributes.add(key="gen_ai.usage.output_tokens").value.int_value = 50
@@ -77,7 +80,9 @@ def main() -> None:
         "CLICKHOUSE_PASSWORD": os.environ.get("CLICKHOUSE_PASSWORD", ""),
         "CLICKHOUSE_DATABASE": "ate_load",
     }
-    ch = ClickHouseSink(base_env["CLICKHOUSE_URL"], password=base_env["CLICKHOUSE_PASSWORD"], database="ate_load")
+    ch = ClickHouseSink(
+        base_env["CLICKHOUSE_URL"], password=base_env["CLICKHOUSE_PASSWORD"], database="ate_load"
+    )
     ch.client.command("DROP TABLE IF EXISTS spans")
     ch.create_schema()
     ingest = spawn("ate.main:app", 4390, {**base_env, "INGEST_KEYS": f"load:{KEY}"})
@@ -116,7 +121,9 @@ def main() -> None:
     ingest.terminate()
     ingest.wait(10)
 
-    api = spawn("ate.main:api_app", 4391, {**base_env, "ATE_ROLE": "api", "API_KEYS": f"load:{API_KEY}"})
+    api = spawn(
+        "ate.main:api_app", 4391, {**base_env, "ATE_ROLE": "api", "API_KEYS": f"load:{API_KEY}"}
+    )
     h = {"authorization": f"Bearer {API_KEY}"}
     tid = ch.client.query("SELECT toString(trace_id) FROM spans LIMIT 1").result_rows[0][0]
 
@@ -138,7 +145,9 @@ def main() -> None:
     }
     api.terminate()
     api.wait(10)
-    commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
+    commit = subprocess.run(
+        ["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True
+    ).stdout.strip()
     res = {
         "clients": a.clients, "seconds": round(elapsed, 1), "batch_spans": 200,
         "requests_ok": stats["ok"], "requests_503": stats["busy"], "requests_other": stats["other"],

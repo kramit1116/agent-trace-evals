@@ -69,6 +69,56 @@ class OpenAICompatible:
         return text
 
 
+class SpendLimit(Exception):
+    pass
+
+
+class AnthropicProvider:
+    """Anthropic Messages API through httpx, with a hard spend stop and an optional recording.
+
+    Prices are per million tokens and are passed in (check the current price list before a run).
+    The key is read from the environment by the caller and sent only to `base_url`.
+    """
+
+    def __init__(
+        self, api_key: str, model: str, *, max_usd: float, usd_per_mtok: tuple[float, float],
+        record_to: str | Path | None = None, base_url: str = "https://api.anthropic.com",
+    ):  # fmt: skip
+        self.api_key, self.model, self.max_usd = api_key, model, max_usd
+        self.price_in, self.price_out = usd_per_mtok
+        self.record_to = Path(record_to) if record_to else None
+        self.base_url = base_url.rstrip("/")
+        self.input_tokens = self.output_tokens = self.calls = 0
+
+    @property
+    def spent_usd(self) -> float:
+        return (self.input_tokens * self.price_in + self.output_tokens * self.price_out) / 1e6
+
+    def complete(self, prompt: str) -> str:
+        import httpx
+
+        if self.spent_usd >= self.max_usd:
+            raise SpendLimit(f"spent {self.spent_usd:.4f} USD of {self.max_usd} USD")
+        r = httpx.post(
+            f"{self.base_url}/v1/messages",
+            headers={"x-api-key": self.api_key, "anthropic-version": "2023-06-01"},
+            timeout=120,
+            json={"model": self.model, "max_tokens": 200, "temperature": 0,
+                  "messages": [{"role": "user", "content": prompt}]},
+        )  # fmt: skip
+        r.raise_for_status()
+        body = r.json()
+        self.calls += 1
+        self.input_tokens += int(body["usage"]["input_tokens"])
+        self.output_tokens += int(body["usage"]["output_tokens"])
+        text: str = "".join(b.get("text", "") for b in body["content"] if b.get("type") == "text")
+        if self.record_to:
+            data = json.loads(self.record_to.read_text()) if self.record_to.exists() else {}
+            data[request_hash(self.model, prompt)] = text
+            self.record_to.write_text(json.dumps(data, indent=1, sort_keys=True))
+        return text
+
+
 PROMPT = """You are checking an AI system's answer against a rubric.
 Rubric: {rubric}
 Input: {input}

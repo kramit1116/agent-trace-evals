@@ -160,7 +160,9 @@ def run_postgres(a: argparse.Namespace, gen: Generator) -> dict[str, Any]:
     for d in range(DAYS + 3):
         day = datetime.fromtimestamp(T0 / 1e9 + d * 86400, UTC).strftime("%Y-%m-%d")
         nxt = datetime.fromtimestamp(T0 / 1e9 + (d + 1) * 86400, UTC).strftime("%Y-%m-%d")
-        cur.execute(f"CREATE TABLE spans_{d} PARTITION OF spans FOR VALUES FROM ('{day}') TO ('{nxt}')")  # type: ignore[arg-type]
+        cur.execute(
+            f"CREATE TABLE spans_{d} PARTITION OF spans FOR VALUES FROM ('{day}') TO ('{nxt}')"
+        )  # type: ignore[arg-type]
     cur.execute(PG_INDEXES)  # type: ignore[arg-type]
     cols = COLS[:7] + ["start_time"] + COLS[8:]
     stmt = f"COPY spans ({', '.join(cols)}) FROM STDIN"
@@ -180,7 +182,9 @@ def run_postgres(a: argparse.Namespace, gen: Generator) -> dict[str, Any]:
         n += len(b)
     ins_s = time.perf_counter() - t_ins - gen_s
     cur.execute("VACUUM ANALYZE spans")
-    cur.execute("SELECT sum(pg_total_relation_size(c.oid)) FROM pg_class c WHERE c.relname ~ '^spans(_[0-9]+)?(_.*)?$' AND c.relkind IN ('r','i')")
+    cur.execute(
+        "SELECT sum(pg_total_relation_size(c.oid)) FROM pg_class c WHERE c.relname ~ '^spans(_[0-9]+)?(_.*)?$' AND c.relkind IN ('r','i')"
+    )
     size = int(cur.fetchone()[0])  # type: ignore[index]
     # eval items for the comparison join: two runs over the same 10,000 traces
     cur.execute("CREATE TABLE evalitems (run_id int, trace_id text, score real)")
@@ -203,7 +207,12 @@ def run_postgres(a: argparse.Namespace, gen: Generator) -> dict[str, Any]:
         "p95_latency_by_span_name": lambda k: q("SELECT name, percentile_cont(0.95) WITHIN GROUP (ORDER BY end_ns-start_ns), count(*) FROM spans GROUP BY name"),
         "run_comparison_join": lambda k: q("SELECT e.run_id, avg(e.score), sum(s.t) FROM evalitems e JOIN (SELECT trace_id, sum(coalesce(input_tokens,0)+coalesce(output_tokens,0)) t FROM spans WHERE trace_id IN (SELECT trace_id FROM evalitems) GROUP BY trace_id) s USING (trace_id) GROUP BY e.run_id"),
     }  # fmt: skip
-    return {"rows": n, "insert_seconds": ins_s, "bytes": size, "queries": run_queries(queries, a.spans)}
+    return {
+        "rows": n,
+        "insert_seconds": ins_s,
+        "bytes": size,
+        "queries": run_queries(queries, a.spans),
+    }
 
 
 def run_clickhouse(a: argparse.Namespace, gen: Generator) -> dict[str, Any]:
@@ -212,7 +221,9 @@ def run_clickhouse(a: argparse.Namespace, gen: Generator) -> dict[str, Any]:
     from ate.clickhouse_sink import SCHEMA, to_tuple  # noqa: F401
 
     u = os.environ.get("CLICKHOUSE_URL", "http://localhost:8123").split("//")[1].split(":")
-    cl = clickhouse_connect.get_client(host=u[0], port=int(u[1]), password=os.environ.get("CLICKHOUSE_PASSWORD", ""))
+    cl = clickhouse_connect.get_client(
+        host=u[0], port=int(u[1]), password=os.environ.get("CLICKHOUSE_PASSWORD", "")
+    )
     for s in CH_DROP.split(";"):
         cl.command(s)
     cl.command(SCHEMA)
@@ -230,10 +241,20 @@ def run_clickhouse(a: argparse.Namespace, gen: Generator) -> dict[str, Any]:
         n += len(b)
     ins_s = time.perf_counter() - t_ins - gen_s
     cl.command("OPTIMIZE TABLE spans FINAL")
-    size = int(cl.query("SELECT sum(bytes_on_disk) FROM system.parts WHERE table='spans' AND active").result_rows[0][0])
-    cl.command("CREATE TABLE evalitems (run_id Int32, trace_id String, score Float32) ENGINE=MergeTree ORDER BY trace_id")
+    size = int(
+        cl.query(
+            "SELECT sum(bytes_on_disk) FROM system.parts WHERE table='spans' AND active"
+        ).result_rows[0][0]
+    )
+    cl.command(
+        "CREATE TABLE evalitems (run_id Int32, trace_id String, score Float32) ENGINE=MergeTree ORDER BY trace_id"
+    )
     sample = gen.trace_ids[: min(10000, len(gen.trace_ids))]
-    cl.insert("evalitems", [[run, t, random.random()] for run in (1, 2) for t in sample], column_names=["run_id", "trace_id", "score"])
+    cl.insert(
+        "evalitems",
+        [[run, t, random.random()] for run in (1, 2) for t in sample],
+        column_names=["run_id", "trace_id", "score"],
+    )
     rng = random.Random(3)
 
     def q(sql: str, params: Any = None) -> Any:
@@ -246,7 +267,12 @@ def run_clickhouse(a: argparse.Namespace, gen: Generator) -> dict[str, Any]:
         "p95_latency_by_span_name": lambda k: q("SELECT name, quantile(0.95)(end_ns-start_ns), count() FROM spans FINAL GROUP BY name"),
         "run_comparison_join": lambda k: q("SELECT e.run_id, avg(e.score), sum(s.t) FROM evalitems e JOIN (SELECT trace_id, sum(coalesce(input_tokens,0)+coalesce(output_tokens,0)) t FROM spans FINAL WHERE trace_id IN (SELECT trace_id FROM evalitems) GROUP BY trace_id) s USING (trace_id) GROUP BY e.run_id"),
     }  # fmt: skip
-    return {"rows": n, "insert_seconds": ins_s, "bytes": size, "queries": run_queries(queries, a.spans)}
+    return {
+        "rows": n,
+        "insert_seconds": ins_s,
+        "bytes": size,
+        "queries": run_queries(queries, a.spans),
+    }
 
 
 def run_queries(queries: dict[str, Any], spans: int) -> dict[str, Any]:
@@ -270,7 +296,9 @@ def main() -> None:
     res["spans_per_second_insert"] = round(res["rows"] / res["insert_seconds"])
     res["bytes_per_span"] = round(res["bytes"] / res["rows"], 1)
     res["insert_seconds"] = round(res["insert_seconds"], 1)
-    commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
+    commit = subprocess.run(
+        ["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True
+    ).stdout.strip()
     res.update(
         db=a.db, target_spans=a.spans, date=datetime.now(UTC).strftime("%Y-%m-%d"), commit=commit,
         hardware=f"{os.cpu_count()} vCPU cloud VM, {platform.platform()}", python=platform.python_version(),

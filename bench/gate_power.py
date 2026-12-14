@@ -30,7 +30,10 @@ def one(args: tuple[int, float, int]) -> bool:
     cand = {f"i{k}": float(rng.random() < max(0.0, p - drop)) for k, p in enumerate(base_p)}
     a = {"dataset": "d@1", "versions": {"m": "1"}, "scores": {"m": base}}
     b = {"dataset": "d@1", "versions": {"m": "1"}, "scores": {"m": cand}}
-    return gate.compare(a, b, margin=MARGIN, alpha=ALPHA, resamples=RESAMPLES, seed=seed)["decision"] == "fail"
+    return (
+        gate.compare(a, b, margin=MARGIN, alpha=ALPHA, resamples=RESAMPLES, seed=seed)["decision"]
+        == "fail"
+    )
 
 
 def main() -> None:
@@ -44,11 +47,15 @@ def main() -> None:
         for n in (100, 300, 1000):
             row = {}
             for drop in (0.0, 0.01, 0.02, 0.05, 0.10):
-                fails = sum(pool.map(one, [(n, drop, 1000 * n + s) for s in range(a.sims)], chunksize=5))
+                fails = sum(
+                    pool.map(one, [(n, drop, 1000 * n + s) for s in range(a.sims)], chunksize=5)
+                )
                 row[f"{int(drop * 100)}pt"] = round(fails / a.sims, 3)
                 print(n, drop, fails / a.sims, flush=True)
             table[str(n)] = row
-    commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
+    commit = subprocess.run(
+        ["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True
+    ).stdout.strip()
     out = {
         "what": "fraction of simulations in which the gate FAILED the candidate; the 0pt column is the false-alarm rate",
         "alpha": ALPHA, "margin": MARGIN, "resamples": RESAMPLES, "simulations_per_cell": a.sims,
