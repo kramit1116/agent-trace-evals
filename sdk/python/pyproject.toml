@@ -1,0 +1,26 @@
+[project]
+name = "agent-trace-evals"
+version = "0.1.0"
+description = "Python SDK for agent-trace-evals: OpenTelemetry GenAI spans for agents, tools and model calls."
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = [
+  "opentelemetry-sdk>=1.46",
+  "opentelemetry-exporter-otlp-proto-http>=1.46.1",
+]
+
+[dependency-groups]
+dev = ["pytest>=9.2", "ruff>=0.17", "mypy>=2.4"]
+
+[build-system]
+requires = ["uv_build>=0.13,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "agent_trace_evals"
+
+[tool.ruff]
+line-length = 100
+
+[tool.mypy]
+strict = true
