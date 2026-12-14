@@ -17,11 +17,37 @@ def test_stored_and_acknowledged(client, sink):
     assert len(sink.distinct()) == 3  # acknowledged means already stored
 
 
+def spec_json(req) -> str:
+    """OTLP/JSON as the official exporters write it: trace and span ids are hex strings, not base64."""
+    import base64
+    import json
+
+    doc = json_format.MessageToDict(req)
+    for rs in doc["resourceSpans"]:
+        for ss in rs["scopeSpans"]:
+            for sp in ss["spans"]:
+                for k in ("traceId", "spanId", "parentSpanId"):
+                    if k in sp:
+                        sp[k] = base64.b64decode(sp[k]).hex()
+    return json.dumps(doc)
+
+
+def test_json_ids_are_hex_as_the_otlp_spec_says(client, sink):
+    r = client.post(
+        "/v1/traces",
+        content=spec_json(make_request(2, trace=0xABCDEF)),
+        headers={"content-type": "application/json", "authorization": f"Bearer {KEY}"},
+    )
+    assert r.status_code == 200
+    assert {k[1] for k in sink.distinct()} == {f"{0xABCDEF:032x}"}
+    assert {k[2] for k in sink.distinct()} == {f"{1:016x}", f"{2:016x}"}
+
+
 def test_json_and_gzip_are_accepted(client, sink):
     req = make_request(2, trace=2)
     r = client.post(
         "/v1/traces",
-        content=json_format.MessageToJson(req),
+        content=spec_json(req),
         headers={"content-type": "application/json", "authorization": f"Bearer {KEY}"},
     )
     assert r.status_code == 200

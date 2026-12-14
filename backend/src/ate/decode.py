@@ -94,6 +94,35 @@ def _attrs(kvs: Any) -> dict[str, Any]:
     return {kv.key: _any_value(kv.value) for kv in kvs}
 
 
+def _hex_ids_to_base64(doc: Any) -> Any:
+    """OTLP/JSON writes trace and span ids as hex strings, while protobuf's JSON mapping expects base64.
+
+    The official exporters follow the OTLP spec (hex), so convert before parsing. Invalid hex is left as it
+    is and fails validation later.
+    """
+    import base64
+
+    def fix(span: dict[str, Any]) -> None:
+        for k in ("traceId", "spanId", "parentSpanId"):
+            v = span.get(k)
+            if isinstance(v, str) and v:
+                try:
+                    span[k] = base64.b64encode(bytes.fromhex(v)).decode()
+                except ValueError:
+                    pass
+        for link in span.get("links", []) or []:
+            if isinstance(link, dict):
+                fix(link)
+
+    if isinstance(doc, dict):
+        for rs in doc.get("resourceSpans", []) or []:
+            for ss in (rs.get("scopeSpans", []) if isinstance(rs, dict) else []) or []:
+                for sp in (ss.get("spans", []) if isinstance(ss, dict) else []) or []:
+                    if isinstance(sp, dict):
+                        fix(sp)
+    return doc
+
+
 def parse_request(body: bytes, content_type: str) -> ExportTraceServiceRequest:
     req = ExportTraceServiceRequest()
     ctype = content_type.split(";")[0].strip().lower()
@@ -101,7 +130,9 @@ def parse_request(body: bytes, content_type: str) -> ExportTraceServiceRequest:
         if ctype == "application/x-protobuf":
             req.ParseFromString(body)
         elif ctype == "application/json":
-            json_format.Parse(body, req)
+            json_format.ParseDict(
+                _hex_ids_to_base64(json.loads(body)), req, ignore_unknown_fields=True
+            )
         else:
             raise BadRequest(f"unsupported content type {content_type}")
     except (json_format.ParseError, json.JSONDecodeError, Exception) as e:
