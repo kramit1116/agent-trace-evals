@@ -30,6 +30,9 @@ dev = [
     "opentelemetry-exporter-otlp-proto-http>=1.46.1",
 ]
 
+[project.scripts]
+ate = "ate.cli:main"
+
 [build-system]
 requires = ["uv_build>=0.13,<0.14"]
 build-backend = "uv_build"
