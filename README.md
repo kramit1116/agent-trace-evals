@@ -3,7 +3,7 @@
 A self-hosted store for what an AI agent did, with evaluations and a release gate that blocks a version only
 when it is worse by more than a chosen margin and the data supports it.
 
-Status: work in progress. The pieces below run and are tested; the open items are listed under Limitations.
+Status: the pieces below run and are tested; the open items (notably the judge agreement) are listed under Limitations.
 All traces and datasets in the demo are synthetic or recorded from a synthetic project.
 
 ![Trace view: span tree, timeline, details](docs/screenshots/trace-1440.png)
@@ -31,8 +31,9 @@ docker compose up --build        # Postgres, ClickHouse, ingest :4318, API and U
 open http://localhost:8080       # API key: demo-api-key-change-me
 ```
 
-The compose path has NOT been run in this build environment (it cannot build images); CI runs it
-(`bench/smoke.sh`). Without Docker, see "Run the tests" below.
+The build session could not build images. CI can: run 49314601346 on `claude/ci` (commit `b5ad903`) built them, ran
+`docker compose up`, the smoke script (`bench/smoke.sh`), the dogfood upload and the gate Action (an identical run
+passes, a worse one fails). It has not been run by a person on a laptop. Without Docker, see "Run the tests" below.
 
 Send your own spans:
 
@@ -76,8 +77,8 @@ synthetic data; the client, the servers and the databases share the machine).
 | Ingest throughput | 11,489 spans/s with 8 clients, 200-span batches, 0 refused; ack latency p95 157 ms (the client shares the machine and is probably a limit) | `results/load-2026-12-14.json` |
 | Query latency (API, about 345,000 spans) | trace list p50 / p95 87 / 135 ms; one 200-span trace 12 / 15 ms; cost view 30 / 38 ms | `results/load-2026-12-14.json` |
 | Postgres vs ClickHouse, 10M spans | ClickHouse: 6.5x smaller, 7 to 10x faster aggregations; Postgres: 20 to 40x faster trace-by-id and attribute search | `results/storage-*-10000000-*.json`, design section 5 |
-| Gate false-alarm rate (A/A, alpha 5%) | 5.0% / 4.5% / 2.0% at 100 / 300 / 1000 items | `results/gate-power-2026-12-14.json` |
-| Gate power | catches a 5-point drop 20% / 44% / 91% of the time at 100 / 300 / 1000 items; 10 points 49% / 90% / 100% | same file |
+| Gate false-alarm rate (A/A, alpha 5%, margin 0) | 5.0% / 4.5% / 2.0% at 100 / 300 / 1000 items | `results/gate-power-2026-12-14.json` |
+| Gate power (margin 0) | catches a 5-point drop 20% / 44% / 91% of the time at 100 / 300 / 1000 items; 10 points 49% / 90% / 100% | same file |
 | Gate on recorded invoice-audit-agent results | fails the local 2B model and the rules reader against the Claude baseline, passes identical runs | `results/dogfood-gate-2026-12-14.txt` |
 
 Read the power row as a limit: with 100 items the gate cannot reliably see a drop smaller than about 10 points,
@@ -95,11 +96,13 @@ cd e2e && npm ci && npm test                       # Playwright + axe at 390, 82
 ## Limitations
 
 - Judge agreement with human labels is pending: the labelling screen and the maths are tested, but a person has
-  to label the judge set first. No agreement number is claimed.
+  to label the judge set first, and no judge has been run against the ground truth of the synthetic data yet. No
+  agreement number is claimed. A judge answer that cannot be parsed stops the run instead of counting as a failed item.
 - The dogfood uses recorded per-invoice results of invoice-audit-agent, not recorded traces of it.
 - Attribute and text search over spans is a scan in ClickHouse: 2.5 s p50 at 10 million spans.
 - The storage comparison ran on Postgres 16 and Postgres did not enforce uniqueness, which favours it.
-- `docker compose up`, the images and CI have not run yet. The TypeScript SDK needs an npm `overrides` entry
+- The gate power figures use margin 0, so binary metrics go through the exact McNemar test; the CLI and the Action
+  default to margin 0.02 (bootstrap), which was not measured. The TypeScript SDK needs an npm `overrides` entry
   because the OpenTelemetry packages disagree on the `@opentelemetry/api` range.
 - One ingest process; no authentication beyond keys; no multi-tenant isolation tests beyond project scoping.
 

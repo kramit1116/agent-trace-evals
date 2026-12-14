@@ -8,7 +8,6 @@ inputs:
   margin: {description: Allowed drop in the mean score, default: "0.02"}
   alpha: {description: Significance level, default: "0.05"}
   strict: {description: Fail on an inconclusive result, default: "false"}
-  version: {description: Version of the CLI package to install, default: ""}
 runs:
   using: composite
   steps:
