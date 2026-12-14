@@ -21,7 +21,14 @@ class ClickHouseReader:
 
     def rows(self, sql: str, params: dict[str, Any]) -> list[dict[str, Any]]:
         res = self.client.query(sql, parameters=params)
-        return [dict(zip(res.column_names, r, strict=True)) for r in res.result_rows]
+        # FixedString columns (trace and span ids) arrive as bytes
+        return [
+            {
+                k: v.decode() if isinstance(v, bytes) else v
+                for k, v in zip(res.column_names, r, strict=True)
+            }
+            for r in res.result_rows
+        ]
 
 
 def _span_cost(r: dict[str, Any]) -> float | None:
@@ -65,21 +72,25 @@ def list_traces(
     if text:
         having.append("countIf(positionCaseInsensitive(attributes,{t:String})>0)>0")
         params["t"] = text
+    # Inner aliases carry a t_ prefix: an alias equal to a column name (start_ns, input_tokens) would be
+    # substituted into the WHERE clause by ClickHouse.
     sql = f"""
-      SELECT * EXCEPT (ids, parents) FROM (
-      SELECT trace_id, min(start_ns) AS start_ns, max(end_ns)-min(start_ns) AS duration_ns,
-             count() AS spans, countIf(status_code=2) AS errors,
-             sum(coalesce(input_tokens,0)) AS input_tokens, sum(coalesce(output_tokens,0)) AS output_tokens,
-             argMinIf(name, start_ns, parent_span_id='') AS root_name,
-             arrayCount(p -> p != '' AND NOT has(ids, p), parents) AS orphans,
-             groupArray(span_id) AS ids, groupArray(parent_span_id) AS parents
-      FROM spans FINAL
-      WHERE {" AND ".join(where)}
-      GROUP BY trace_id
-      {"HAVING " + " AND ".join(having) if having else ""}
-      ORDER BY start_ns DESC
-      LIMIT {int(limit)} OFFSET {int(offset)})
-      ORDER BY start_ns DESC
+      SELECT trace_id, t_start AS start_ns, t_dur AS duration_ns, t_spans AS spans, t_errors AS errors,
+             t_in AS input_tokens, t_out AS output_tokens, t_root AS root_name, t_orphans AS orphans
+      FROM (
+        SELECT trace_id, min(start_ns) AS t_start, max(end_ns)-min(start_ns) AS t_dur,
+               count() AS t_spans, countIf(status_code=2) AS t_errors,
+               sum(coalesce(input_tokens,0)) AS t_in, sum(coalesce(output_tokens,0)) AS t_out,
+               argMinIf(name, start_ns, parent_span_id='') AS t_root,
+               arrayCount(p -> p != '' AND NOT has(t_ids, p), t_parents) AS t_orphans,
+               groupArray(span_id) AS t_ids, groupArray(parent_span_id) AS t_parents
+        FROM spans FINAL
+        WHERE {" AND ".join(where)}
+        GROUP BY trace_id
+        {"HAVING " + " AND ".join(having) if having else ""}
+        ORDER BY t_start DESC
+        LIMIT {int(limit)} OFFSET {int(offset)})
+      ORDER BY t_start DESC
     """
     out = rd.rows(sql, params)
     if not out:
