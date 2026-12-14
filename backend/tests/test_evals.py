@@ -126,8 +126,10 @@ def test_judge_with_recorded_provider(tmp_path):
                               (it, "odd", '{"pass": "yes"}')])  # fmt: skip
     assert j.score(it, "thanks").passed and j.score(it, "thanks").explanation == "polite"
     assert j.score(it, "go away").passed is False
-    assert "judge error" in j.score(it, "meh").explanation and j.score(it, "meh").passed is False
-    assert j.score(it, "odd").passed is False  # a non-boolean verdict is never a pass
+    with pytest.raises(judge.JudgeError):
+        j.score(it, "meh")  # an unusable answer is an error, not a failed item
+    with pytest.raises(judge.JudgeError):
+        j.score(it, "odd")  # a non-boolean verdict is never a pass, and never a fail either
     with pytest.raises(KeyError):
         j.score(it, "never recorded")  # an unrecorded request fails loudly
     assert j.version.startswith("1-")

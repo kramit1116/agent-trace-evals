@@ -19,6 +19,10 @@ from . import stats
 from .evaluators import Item, Score
 
 
+class JudgeError(Exception):
+    """The judge answered, but not in the agreed form. It is not a verdict, so it is not scored 0."""
+
+
 class Provider(Protocol):
     def complete(self, prompt: str) -> str: ...
 
@@ -106,7 +110,9 @@ class Judge:
                 (time.monotonic() - t) * 1000,
             )
         except (json.JSONDecodeError, KeyError, TypeError) as e:
-            s = Score(0.0, False, f"judge error: {type(e).__name__}: {e}")
+            raise JudgeError(
+                f"unusable judge answer ({type(e).__name__}: {e}): {raw[:200]!r}"
+            ) from e
         self._cache[prompt] = s
         return s
 
