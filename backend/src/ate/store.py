@@ -36,6 +36,17 @@ class Store:
             c.execute("SELECT pg_advisory_xact_lock(724001)")  # several services may start at once
             c.execute(sql)
 
+    def retention(self) -> dict[str, int]:
+        with self._conn() as c:
+            return {
+                r["id"]: r["retention_days"]
+                for r in c.execute("SELECT id, retention_days FROM projects")
+            }
+
+    def set_retention(self, project: str, days: int) -> None:
+        with self._conn() as c:
+            c.execute("UPDATE projects SET retention_days=%s WHERE id=%s", (days, project))
+
     # projects and keys
     def create_project(self, project_id: str, name: str = "") -> None:
         with self._conn() as c:
