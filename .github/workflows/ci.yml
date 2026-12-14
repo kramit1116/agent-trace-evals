@@ -1,0 +1,44 @@
+name: ci
+on:
+  push:
+    branches: [main, claude/ci]
+permissions:
+  contents: read
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      clickhouse:
+        image: clickhouse/clickhouse-server:26.11
+        env:
+          CLICKHOUSE_PASSWORD: dev-only-password
+        ports: ["8123:8123"]
+        options: >-
+          --health-cmd "clickhouse-client --password dev-only-password -q 'select 1'"
+          --health-interval 3s --health-retries 20
+    env:
+      CLICKHOUSE_URL: http://localhost:8123
+      CLICKHOUSE_PASSWORD: dev-only-password
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run mypy src
+      - run: uv run pytest -q
+  compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Start the stack from a clean checkout
+        run: docker compose up -d --build --wait --wait-timeout 180
+      - name: Send one OTLP span and check it is stored
+        run: bash bench/smoke.sh
+      - if: failure()
+        run: docker compose logs
