@@ -3,6 +3,8 @@ from __future__ import annotations
 import functools
 import inspect
 import json
+import urllib.error
+import urllib.request
 from collections.abc import Callable, Iterator, Mapping, Sequence
 from contextlib import contextmanager
 from typing import Any, TypeVar
@@ -201,3 +203,37 @@ def run_dataset(
             except Exception as e:  # noqa: BLE001  one bad item must not stop the run
                 _fail(span, e)
     return outputs
+
+
+def upload_run(
+    server: str,
+    api_key: str,
+    dataset: str,
+    scores: Mapping[str, Mapping[str, Mapping[str, Any]]],
+    *,
+    versions: Mapping[str, str],
+    label: str = "",
+    timeout: float = 30.0,
+) -> int:
+    """POST scores to `/api/runs` and return the run number.
+
+    `scores` is {metric: {item id: {"value": 0..1, "passed": bool, "explanation": str}}}; `versions` names the
+    agent, prompt or model versions the run used. Raises RuntimeError with the server's message on a non-2xx answer
+    (a 409 means the dataset version is unknown or the scores do not match its items).
+    """
+    body = json.dumps(
+        {"dataset": dataset, "label": label, "versions": dict(versions), "scores": scores}
+    ).encode()
+    req = urllib.request.Request(
+        server.rstrip("/") + "/api/runs",
+        data=body,
+        method="POST",
+        headers={"content-type": "application/json", "authorization": f"Bearer {api_key}"},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return int(json.load(r)["run"])
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(
+            f"upload failed: HTTP {e.code} {e.read().decode(errors='replace')[:300]}"
+        ) from e
