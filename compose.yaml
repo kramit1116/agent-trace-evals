@@ -1,0 +1,21 @@
+services:
+  clickhouse:
+    image: clickhouse/clickhouse-server:26.11
+    environment:
+      CLICKHOUSE_PASSWORD: dev-only-password
+    healthcheck:
+      test: ["CMD", "clickhouse-client", "--password", "dev-only-password", "-q", "select 1"]
+      interval: 3s
+      retries: 20
+    volumes: ["chdata:/var/lib/clickhouse"]
+  ingest:
+    build: ./backend
+    environment:
+      CLICKHOUSE_URL: http://clickhouse:8123
+      CLICKHOUSE_PASSWORD: dev-only-password
+      INGEST_KEYS: "demo:demo-ingest-key-change-me"
+    ports: ["4318:4318"]
+    depends_on:
+      clickhouse: {condition: service_healthy}
+volumes:
+  chdata:
