@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import time
+import uuid
 from collections.abc import Sequence
 from typing import Protocol
 
@@ -41,7 +42,6 @@ class Pipeline:
         self.pending_rows = 0
         self._q: asyncio.Queue[tuple[list[SpanRow], asyncio.Future[None]]] = asyncio.Queue()
         self._task: asyncio.Task[None] | None = None
-        self._seq = 0
         self.batches_written = 0
         self.batches_failed = 0
 
@@ -89,8 +89,7 @@ class Pipeline:
 
     async def _flush(self, items: list[tuple[list[SpanRow], asyncio.Future[None]]]) -> None:
         rows = [r for rs, _ in items for r in rs]
-        self._seq += 1
-        token = f"{id(self)}-{self._seq}"
+        token = uuid.uuid4().hex  # one per batch, kept across its retries
         error: Exception | None = None
         for attempt in range(self.max_attempts):
             try:
