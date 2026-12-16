@@ -33,9 +33,9 @@ docker compose up --build        # Postgres, ClickHouse, ingest :4318, API and U
 open http://localhost:8080       # API key: demo-api-key-change-me
 ```
 
-The build session could not build images. CI can: run 49314601346 on `claude/ci` (commit `b5ad903`) built them, ran
-`docker compose up`, the smoke script (`bench/smoke.sh`), the dogfood upload and the gate Action (an identical run
-passes, a worse one fails). It has not been run by a person on a laptop. Without Docker, see "Run the tests" below.
+The images are built in CI: the `compose` job ([run on main](https://github.com/kramit1116/agent-trace-evals/actions/runs/49738089554))
+builds them, runs `docker compose up`, the smoke script (`bench/smoke.sh`), the dogfood upload and the gate Action (an
+identical run passes, a worse one fails). Without Docker, see "Run the tests" below.
 
 Send your own spans:
 
