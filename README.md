@@ -1,5 +1,7 @@
 # agent-trace-evals
 
+[![CI](https://github.com/kramit1116/agent-trace-evals/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/kramit1116/agent-trace-evals/actions/workflows/ci.yml)
+
 A self-hosted store for what an AI agent did, with evaluations and a release gate that blocks a version only
 when it is worse by more than a chosen margin and the data supports it.
 
