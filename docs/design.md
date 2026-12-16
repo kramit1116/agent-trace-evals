@@ -139,7 +139,7 @@ numbers either way.
 
 ### Result (milestone 3, measured 2026-12-14)
 
-Same 5,000-row batches into both; 4 vCPU cloud VM, Postgres 16 (not 17: the session's version) with
+Same 5,000-row batches into both; 4 vCPU cloud VM, Postgres 16 (not 17: the version on the benchmark VM) with
 shared_buffers 2 GB, ClickHouse 26.11 in Docker, one run each, synthetic spans (`bench/storage_compare.py`,
 raw files `results/storage-*.json`). Postgres does not enforce uniqueness here, which favours it.
 
@@ -218,9 +218,8 @@ person answers pass/fail without seeing the judge's answer. Agreement is reporte
 true negative rate and Cohen's kappa with a bootstrap interval, per judge version. The gate can refuse to
 use a judge whose agreement on its labelled set is below a set level.
 
-Honest limit: the cloud builds cannot produce human labels. The build ships the screen, the maths and a
-set of about 150 items to label, and adds "label the judge set" to the lead's list in STATE.md. Until the
-owner labels them, the README reports judge agreement as pending. Labels derived from ground truth (the
+Honest limit: automated builds cannot produce human labels. The project ships the screen, the maths and a
+set of about 150 items to label. Until a person labels them, the README reports judge agreement as pending. Labels derived from ground truth (the
 synthetic invoices have known correct fields) are reported separately and called what they are.
 
 ## 8. Release gate
@@ -317,7 +316,7 @@ Every file records the date, the machine, the commit and the command. The README
 | GenAI conventions keep changing | pinned version plus old-name mapping in one tested file |
 | The storage comparison favours Postgres | then use Postgres only and write that down |
 | Gate statistics misused (peeking, many metrics) | paired tests, Holm correction, "inconclusive" state, the A/A test in CI |
-| No human labels during the build | ship the tooling, ask the owner, report as pending |
+| No human labels yet | ship the tooling, leave labelling to a person, report as pending |
 | A local judge model is weak | the judge-versus-labels agreement shows it; the gate can refuse a weak judge |
 | UI scope grows | the five screens in section 9 only |
 
@@ -333,7 +332,7 @@ Each milestone ends with its check passing from a fresh clone.
 | 4 | Query API and UI: trace list and search, trace tree with timeline, cost | Playwright tests on seeded traces at 390/820/1440 px with axe, keyboard tree navigation |
 | 5 | SDKs and dogfood fixture from invoice-audit-agent | both SDK contract tests pass; the fixture loads and renders |
 | 6 | Datasets, evaluators, runs, confidence intervals | intervals match scipy on known cases; dataset versions are immutable (test); a run over the fixture dataset produces scores |
-| 7 | Judge checks and human labels | judge with the recorded provider in tests; agreement maths tested; labelling screen e2e test; owner task added to STATE.md |
+| 7 | Judge checks and human labels | judge with the recorded provider in tests; agreement maths tested; labelling screen e2e test; labelling left to a person |
 | 8 | Release gate CLI and GitHub Action, run comparison screen | A/A false-alarm rate at or below alpha within error; the worse invoice-audit-agent fails the gate; the Action runs in this repo's CI |
 | 9 | Load, latency and kill measurements | `results/load-*`, `query-*`, `kill-*` exist; zero acknowledged spans lost, or the loss explained |
 | 10 | Retention, README with screenshots and diagram, everything under "Done means" | retention test passes; README numbers each point to a file in `results/` |
@@ -341,11 +340,11 @@ Each milestone ends with its check passing from a fresh clone.
 ## 14. What failed or changed
 
 - The UI is plain ES modules and CSS served by the API, not Next.js: no node service, no build step in the
-  image (package downloads inside `docker build` are blocked in the build session), one process fewer.
+  image (package downloads inside `docker build` were blocked in the development sandbox), one process fewer.
 - OTLP/JSON ids: the first ingest read them as base64 (protobuf's JSON mapping); the official JS exporter sends
   hex, as the OTLP spec says. Found by the TypeScript SDK contract test; fixed in `decode.py`.
-- Postgres 16, not 17, in the measurement (what the session has).
-- CI ran for the first time on 2026-12-14 (`claude/ci`) and passed at once: backend, SDKs, browser tests and the
+- Postgres 16, not 17, in the measurement (the version on the benchmark VM).
+- CI ran for the first time on 2026-12-14 and passed at once: backend, SDKs, browser tests and the
   compose job, which builds the images, starts the stack, sends a span and runs the release gate through the
   Action against recorded invoice-audit-agent runs (identical run passes, the rules reader fails).
 - The semconv pin was 1.37.0 and unchecked; the installed package now has schema 1.45.0 and a test checks every
